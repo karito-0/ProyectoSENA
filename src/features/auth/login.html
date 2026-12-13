@@ -66,7 +66,7 @@
       <p class="auth-switch">¿Aún no tienes cuenta? <a href="register.html">Regístrate</a></p>
     </section>
 
-    <aside class="auth-brand-panel" aria-hidden="true">
+    <aside class="auth-brand-panel">
       <div class="brand-panel-inner">
         <p class="brand-kicker">FinanSmart</p>
         <h2>El control de tu dinero empieza por entenderlo.</h2>
@@ -98,6 +98,33 @@
     </aside>
 
   </main>
+
+  <button type="button" class="demo-fab" data-demo-toggle aria-expanded="false" aria-controls="demo-creds-panel">🎓 Demo</button>
+
+  <section class="demo-creds" id="demo-creds-panel" aria-label="Credenciales de demostración">
+    <h2 class="demo-creds__title">Credenciales de demostración</h2>
+    <p class="demo-creds__hint">Cuentas de prueba para la sustentación del proyecto.</p>
+    <ul class="demo-creds__list">
+      <li class="demo-cred">
+        <p class="demo-cred__role">👑 Administrador</p>
+        <p class="demo-cred__line"><span aria-hidden="true">📧</span> prueba@finansmart.local</p>
+        <p class="demo-cred__line"><span aria-hidden="true">🔑</span> ESCRAdministrador123</p>
+        <button type="button" class="demo-copy" data-copy-email="prueba@finansmart.local" data-copy-pass="ESCRAdministrador123">Copiar credenciales</button>
+      </li>
+      <li class="demo-cred">
+        <p class="demo-cred__role">👤 Usuario</p>
+        <p class="demo-cred__line"><span aria-hidden="true">📧</span> segundo@finansmart.local</p>
+        <p class="demo-cred__line"><span aria-hidden="true">🔑</span> ESCRSegundaCuenta123</p>
+        <button type="button" class="demo-copy" data-copy-email="segundo@finansmart.local" data-copy-pass="ESCRSegundaCuenta123">Copiar credenciales</button>
+      </li>
+      <li class="demo-cred">
+        <p class="demo-cred__role">👤 Cuenta de pruebas</p>
+        <p class="demo-cred__line"><span aria-hidden="true">📧</span> karollorduz1028@gmail.com</p>
+        <p class="demo-cred__line"><span aria-hidden="true">🔑</span> Karoll28</p>
+        <button type="button" class="demo-copy" data-copy-email="karollorduz1028@gmail.com" data-copy-pass="Karoll28">Copiar credenciales</button>
+      </li>
+    </ul>
+  </section>
 
   <script type="module" src="auth.js"></script>
 </body>

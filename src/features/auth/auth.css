@@ -477,7 +477,128 @@ input::-ms-clear {
   background: linear-gradient(90deg, var(--fs-blue), var(--fs-emerald));
 }
 
-/* ---------- Responsive ---------- */
+/* ---------- Credenciales de demostración (tarjeta flotante) ---------- */
+
+.demo-creds {
+  position: fixed;
+  top: 50%;
+  right: clamp(1rem, 4vw, 3rem);
+  transform: translateY(-50%);
+  z-index: 50;
+  width: min(330px, calc(100vw - 2rem));
+  max-height: calc(100vh - 3rem);
+  overflow-y: auto;
+  padding: 1.2rem 1.3rem;
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: 20px;
+  background: rgba(15, 23, 42, .72);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  box-shadow: 0 24px 60px rgba(2, 6, 23, .45), 0 0 0 1px rgba(255, 255, 255, .04) inset;
+}
+
+.demo-fab {
+  display: none;
+}
+
+.demo-creds__title {
+  margin: 0;
+  font-size: .95rem;
+  font-weight: 800;
+  letter-spacing: .01em;
+  color: #fff;
+}
+
+.demo-creds__hint {
+  margin: .3rem 0 0;
+  font-size: .78rem;
+  color: rgba(226, 232, 240, .65);
+}
+
+.demo-creds__list {
+  display: grid;
+  gap: .7rem;
+  margin: .95rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.demo-cred {
+  padding: .8rem .9rem;
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .06);
+  transition: transform .2s ease, border-color .2s ease, background .2s ease;
+}
+
+.demo-cred:hover {
+  transform: translateY(-2px);
+  border-color: rgba(110, 231, 183, .45);
+  background: rgba(255, 255, 255, .09);
+}
+
+.demo-cred__role {
+  margin: 0 0 .45rem;
+  font-size: .85rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.demo-cred__line {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  margin: .2rem 0;
+  font-size: .8rem;
+  color: rgba(226, 232, 240, .85);
+  word-break: break-all;
+}
+
+.demo-cred__line span {
+  flex: 0 0 auto;
+  font-size: .85rem;
+}
+
+.demo-copy {
+  margin-top: .65rem;
+  padding: .45rem .9rem;
+  border: 1px solid #6EE7B7;
+  border-radius: 10px;
+  background: transparent;
+  color: #6EE7B7;
+  font-size: .78rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease, box-shadow .15s ease;
+}
+
+.demo-copy:hover {
+  background: #6EE7B7;
+  color: #0F172A;
+  box-shadow: 0 6px 18px rgba(16, 185, 129, .35);
+}
+
+.demo-copy.is-copied {
+  border-color: #fff;
+  color: #fff;
+}
+
+.demo-copy.is-copied:hover {
+  background: rgba(255, 255, 255, .15);
+  color: #fff;
+  box-shadow: none;
+}
+
+@media (max-width: 1100px) {
+  .demo-creds {
+    right: 1rem;
+    top: auto;
+    bottom: 5.5rem;
+    transform: none;
+    width: min(320px, calc(100vw - 2rem));
+  }
+}
 
 @media (max-width: 900px) {
   .auth-split {
@@ -493,6 +614,51 @@ input::-ms-clear {
   .auth-brand-panel {
     display: none;
   }
+
+  .demo-fab {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 60;
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    padding: .7rem 1.2rem;
+    border: 0;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--fs-blue), #1D4ED8 55%, var(--fs-emerald));
+    color: #fff;
+    font-family: inherit;
+    font-size: .85rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 12px 30px rgba(37, 99, 235, .4);
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+
+  .demo-fab:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 36px rgba(37, 99, 235, .5);
+  }
+
+  .demo-creds {
+    top: auto;
+    right: 1rem;
+    bottom: 5.25rem;
+    left: 1rem;
+    width: auto;
+    max-height: min(70vh, 34rem);
+    transform: translateY(140%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform .3s cubic-bezier(.2, .9, .3, 1.2), opacity .25s ease;
+  }
+
+  .demo-creds.is-open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
 }
 
 @media (max-width: 480px) {
@@ -505,5 +671,13 @@ input::-ms-clear {
     border-radius: 0;
     border: 0;
     min-height: 100vh;
+  }
+
+  .auth-brand-panel {
+    padding: 1.25rem 1.25rem 1.75rem;
+  }
+
+  .demo-cred__line {
+    font-size: .78rem;
   }
 }

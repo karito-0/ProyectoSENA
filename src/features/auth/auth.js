@@ -56,6 +56,38 @@ form?.addEventListener('submit', async (event) => {
   }
 });
 
+const demoToggle = document.querySelector('[data-demo-toggle]');
+const demoPanel = document.getElementById('demo-creds-panel');
+demoToggle?.addEventListener('click', () => {
+  const open = demoPanel.classList.toggle('is-open');
+  demoToggle.setAttribute('aria-expanded', String(open));
+});
+
+document.querySelectorAll('[data-copy-email]').forEach((button) => {
+  button.addEventListener('click', async () => {
+    const text = `${button.dataset.copyEmail}\n${button.dataset.copyPass}`;
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const area = document.createElement('textarea');
+      area.value = text;
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      document.execCommand('copy');
+      area.remove();
+    }
+    const original = button.textContent;
+    button.textContent = 'Copiado ✓';
+    button.classList.add('is-copied');
+    setTimeout(() => {
+      button.textContent = original;
+      button.classList.remove('is-copied');
+    }, 1600);
+  });
+});
+
 document.querySelectorAll('[data-logout]').forEach((button) => button.addEventListener('click', async () => {
   await auth.logout();
   location.href = '../auth/login.html';

@@ -1,7 +1,13 @@
 package com.finansmart.config;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
+import com.finansmart.dto.ErrorResponse;
 import com.finansmart.security.BearerSessionFilter;
+import jakarta.servlet.http.HttpServletResponse;
+import java.time.Instant;
 import java.util.Arrays;
+import java.util.Map;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
@@ -23,6 +29,8 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 @EnableWebSecurity
 @EnableMethodSecurity
 public class SecurityConfiguration {
+    private static final ObjectMapper OBJECT_MAPPER = new ObjectMapper().registerModule(new JavaTimeModule());
+
     @Bean
     PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
@@ -38,8 +46,19 @@ public class SecurityConfiguration {
                 .requestMatchers("/api/auth/register", "/api/auth/login", "/api/genesis/**",
                     "/api/cursos/publicados", "/api/consejos/publicados", "/error").permitAll()
                 .anyRequest().authenticated())
+            .exceptionHandling(ex -> ex
+                .authenticationEntryPoint((request, response, exception) -> writeError(response, 401, "Sesión requerida"))
+                .accessDeniedHandler((request, response, exception) -> writeError(response, 403, "No tienes permisos para realizar esta operación")))
             .addFilterBefore(sessionFilter, UsernamePasswordAuthenticationFilter.class)
             .build();
+    }
+
+    private static void writeError(HttpServletResponse response, int status, String message) throws java.io.IOException {
+        response.setStatus(status);
+        response.setContentType("application/json");
+        response.setCharacterEncoding("UTF-8");
+        response.getWriter().write(OBJECT_MAPPER.writeValueAsString(
+            new ErrorResponse(Instant.now(), status, status == 401 ? "Unauthorized" : "Forbidden", message, Map.of())));
     }
 
     @Bean

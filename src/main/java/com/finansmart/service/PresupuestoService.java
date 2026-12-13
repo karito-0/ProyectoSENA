@@ -12,6 +12,7 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.ZoneOffset;
 import java.util.List;
 import java.util.Map;
 import org.springframework.stereotype.Service;
@@ -41,7 +42,7 @@ public class PresupuestoService {
         if(!request.periodoInicio().isBefore(request.periodoFinExclusivo())) throw new IllegalArgumentException("El periodo del presupuesto no es válido");
         Categoria category=categorias.findById(request.categoriaId()).filter(Categoria::getActiva).orElseThrow(()->new ResourceNotFoundException("Categoría activa"));
         if(!"GASTO".equalsIgnoreCase(category.getTipoMovimiento())) throw new IllegalArgumentException("El presupuesto debe asociarse a una categoría de gasto");
-        row.setUsuarioId(userId);row.setCategoriaId(category.getId());row.setMontoLimiteCop(request.montoLimiteCop());row.setPeriodoInicio(request.periodoInicio());row.setPeriodoFinExclusivo(request.periodoFinExclusivo());row.setPeriodoGranularidad(request.periodoGranularidad().trim().toUpperCase());row.setActualizadoEn(LocalDateTime.now());return presupuestos.save(row);
+        row.setUsuarioId(userId);row.setCategoriaId(category.getId());row.setMontoLimiteCop(request.montoLimiteCop());row.setPeriodoInicio(request.periodoInicio());row.setPeriodoFinExclusivo(request.periodoFinExclusivo());row.setPeriodoGranularidad(request.periodoGranularidad().trim().toUpperCase());row.setActualizadoEn(LocalDateTime.now(ZoneOffset.UTC));return presupuestos.save(row);
     }
     private Map<String,Object> summary(Presupuesto row) {
         LocalDate endInclusive=row.getPeriodoFinExclusivo().minusDays(1);

@@ -11,6 +11,8 @@ const DOCUMENTS = [
   { file: 'DER.md', label: 'DER' },
   { file: 'Normalizacion.md', label: 'Normalización' },
   { file: 'DiccionarioDatos.md', label: 'Diccionario de datos' },
+  { file: 'Conclusiones.md', label: 'Conclusiones' },
+  { file: 'Inst-App.md', label: 'Interacción de la aplicación' },
   { file: 'Referencias.md', label: 'Referencias' },
 ];
 
