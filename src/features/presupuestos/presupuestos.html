@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0F172A">
+  <meta name="description" content="Crea y controla tus presupuestos mensuales en FinanSmart.">
+  <title>Presupuestos | FinanSmart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles/tokens.css">
+  <link rel="stylesheet" href="../../styles/base.css">
+  <link rel="stylesheet" href="../../styles/layout.css">
+  <link rel="stylesheet" href="../../styles/components.css">
+  <link rel="stylesheet" href="../../styles/utilities.css">
+  <link rel="stylesheet" href="presupuestos.css">
+</head>
+<body class="pres-page">
+<div class="app-shell">
+
+  <button class="nav-toggle" data-nav-toggle aria-label="Abrir menú" aria-expanded="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </button>
+  <div class="nav-backdrop" data-nav-backdrop hidden></div>
+
+  <aside class="sidebar pres-sidebar">
+    <a class="brand" href="../usuario/dashboard.html">Finan<span>Smart</span></a>
+
+    <nav aria-label="Navegación principal">
+      <a href="../usuario/dashboard.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+        Resumen
+      </a>
+      <a href="../movimientos/movimientos.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        Movimientos
+      </a>
+      <a class="active" href="presupuestos.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>
+        Presupuestos
+      </a>
+      <a href="../metas/metas.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+        Metas
+      </a>
+      <a href="../reportes/reportes.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6" rx="1"/><rect x="12" y="8" width="3" height="10" rx="1"/><rect x="17" y="5" width="3" height="13" rx="1"/></svg>
+        Reportes
+      </a>
+      <a href="../aprendizaje/aprendizaje.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        Aprendizaje
+      </a>
+    </nav>
+
+    <a class="sidebar-extra" href="../genesis/genesis.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6"/><path d="M9 17h6"/></svg>
+      Génesis
+    </a>
+
+    <button data-logout class="link-button sidebar-logout">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+      Cerrar sesión
+    </button>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div>
+        <small>Control financiero</small>
+        <h1>Presupuestos mensuales</h1>
+      </div>
+      <div class="legend" aria-label="Estados del presupuesto">
+        <span class="legend-badge status-ok"><i></i>OK &lt; 80%</span>
+        <span class="legend-badge status-alerta"><i></i>Alerta 80–99%</span>
+        <span class="legend-badge status-excedido"><i></i>Excedido ≥ 100%</span>
+      </div>
+    </header>
+
+    <form class="budget-form">
+      <div class="budget-card">
+        <header class="form-head">
+          <h2>Nuevo presupuesto mensual</h2>
+          <p>Define un límite de gasto por categoría.</p>
+        </header>
+        <div class="budget-fields">
+          <label>Categoría<input name="categoriaId" required placeholder="Ej. Alimentación"></label>
+          <label>Mes<input name="periodo" type="month" required></label>
+          <label>Límite (COP)<input name="monto" type="number" min="1" required placeholder="Ej. 500.000"></label>
+          <button class="button" type="submit">Crear presupuesto</button>
+        </div>
+      </div>
+    </form>
+
+    <section class="budget-grid" data-list></section>
+  </main>
+</div>
+<script type="module" src="presupuestos.js"></script>
+</body>
+</html>

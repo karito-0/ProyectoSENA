@@ -1,0 +1,42 @@
+@startuml UML-Genesis
+title FinanSmart — UML genesis
+left to right direction
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+skinparam shadowing false
+
+class DocumentoGenesis {
+  -id: ArtifactId
+  -titulo: String
+  -tipoDocumento: TipoDocumento
+  -version: String
+  -uriFuente: URI
+  -actualizadoEn: Instant
+  -estado: EstadoPublicacion
+  +publicar(): void
+  +retirar(motivo: String): void
+  +obtenerReferencia(formato: FormatoDocumento): URI
+  +estaDisponible(): Boolean
+}
+class DiagramaGenesis {
+  -tipoDiagrama: TipoDiagrama
+  -formatoFuente: FormatoDiagrama
+  -uriFuenteEditable: URI
+  -uriRender: URI?
+  -modulos: Set<ModuloSistema>
+  -baselineRefs: Set<RequirementId>
+  +resolverRender(formato: FormatoImagen): URI?
+  +listarTrazabilidad(): Set<RequirementId>
+  +validarCorrespondencia(): ResultadoValidacion
+}
+class ServicioGenesis <<service>> {
+  +listarDocumentos(tipo: TipoDocumento?): List<DocumentoGenesis>
+  +obtenerDiagrama(id: ArtifactId, formato: FormatoDocumento): URI
+  +validarTrazabilidad(id: ArtifactId): ResultadoValidacion
+}
+
+DiagramaGenesis --|> DocumentoGenesis : especializa
+ServicioGenesis ..> DocumentoGenesis : consulta
+ServicioGenesis ..> DiagramaGenesis : resuelve
+
+@enduml

@@ -1,0 +1,22 @@
+﻿@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+actor "Usuario" as U
+rectangle "FinanSmart - Metas" {
+ usecase "Crear Meta de Ahorro" as UC017
+ usecase "Editar Meta" as UC018
+ usecase "Eliminar Meta" as UC019
+ usecase "Registrar Aporte" as UC020
+ usecase "Calcular Avance de Meta" as UC021
+ usecase "Calcular Aporte Mensual" as UC022
+}
+U --> UC017
+U --> UC018
+U --> UC019
+U --> UC020
+U --> UC021
+U --> UC022
+UC020 ..> UC021 : <<include>>
+UC022 ..> UC021 : <<extend>>
+@enduml

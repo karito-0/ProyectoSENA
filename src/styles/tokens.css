@@ -1,0 +1,120 @@
+/* ============================================================
+   FinanSmart — Design Tokens
+   Capa 1: variables globales. No contiene reglas, solo tokens.
+   ============================================================ */
+
+:root {
+  /* ----- Color ----- */
+  --color-primary: #2563EB;
+  --color-primary-hover: #1D4ED8;
+  --color-primary-soft: #EFF6FF;
+  --color-emerald: #10B981;
+  --color-emerald-soft: #ECFDF5;
+  --color-emerald-ink: #047857;
+  --color-danger: #EF4444;
+  --color-danger-soft: #FEE2E2;
+  --color-danger-ink: #B91C1C;
+  --color-warning: #F59E0B;
+  --color-warning-soft: #FEF3C7;
+  --color-warning-ink: #B45309;
+  --color-violet: #8B5CF6;
+  --color-violet-soft: #EDE9FE;
+  --color-violet-ink: #6D28D9;
+
+  --bg-app: #F1F5F9;
+  --bg-surface: #FFFFFF;
+  --bg-surface-soft: #F8FAFC;
+  --bg-sidebar: linear-gradient(180deg, #0F172A 0%, #1E293B 100%);
+  --bg-hero: #F8FAFC;
+
+  --text-main: #0F172A;
+  --text-body: #475569;
+  --text-muted: #64748B;
+  --text-faint: #94A3B8;
+  --text-inverse: #FFFFFF;
+
+  --border-subtle: #E2E8F0;
+  --border-strong: #CBD5E1;
+
+  /* ----- Tipografía ----- */
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-md: 1.125rem;
+  --text-lg: 1.375rem;
+  --text-xl: 1.75rem;
+  --text-2xl: 2.25rem;
+
+  /* ----- Espaciado ----- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+
+  /* ----- Radios ----- */
+  --radius-sm: 10px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  /* ----- Sombras ----- */
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, .05);
+  --shadow-md: 0 1px 2px rgba(15, 23, 42, .05), 0 8px 24px rgba(15, 23, 42, .06);
+  --shadow-lg: 0 4px 8px rgba(15, 23, 42, .06), 0 16px 40px rgba(15, 23, 42, .12);
+
+  /* ----- Transiciones ----- */
+  --transition-fast: .15s ease;
+  --transition-base: .18s ease;
+  --transition-slow: .25s ease;
+
+  /* ----- Layout ----- */
+  --sidebar-width: 260px;
+
+  /* ----- Alias de compatibilidad (vistas migradas) ----- */
+  --bg: var(--bg-app);
+  --surface: var(--bg-surface);
+  --surface-soft: var(--bg-surface-soft);
+  --border: var(--border-subtle);
+  --ink: var(--text-main);
+  --muted: var(--text-muted);
+  --faint: var(--text-faint);
+  --blue: var(--color-primary);
+  --blue-dark: var(--color-primary-hover);
+  --blue-soft: var(--color-primary-soft);
+  --green: var(--color-emerald);
+  --green-soft: var(--color-emerald-soft);
+  --red: var(--color-danger);
+  --red-soft: var(--color-danger-soft);
+  --amber: var(--color-warning);
+  --amber-soft: var(--color-warning-soft);
+  --violet: var(--color-violet);
+  --violet-soft: var(--color-violet-soft);
+  --green-ink: var(--color-emerald-ink);
+  --radius: var(--radius-lg);
+  --radius-sm: var(--radius-md);
+  --shadow: var(--shadow-md);
+  --shadow-lift: var(--shadow-lg);
+
+  /* ----- Alias legado (--fs-*) ----- */
+  --fs-ink: var(--text-main);
+  --fs-body: #334155;
+  --fs-muted: var(--text-muted);
+  --fs-bg: var(--bg-app);
+  --fs-card: var(--bg-surface);
+  --fs-blue: var(--color-primary);
+  --fs-blue-dark: var(--color-primary-hover);
+  --fs-emerald: var(--color-emerald);
+  --fs-red: var(--color-danger);
+  --fs-amber: var(--color-warning);
+  --fs-violet: var(--color-violet);
+  --fs-border: var(--border-subtle);
+  --fs-radius: var(--radius-lg);
+  --fs-shadow: var(--shadow-md);
+  --fs-shadow-lg: var(--shadow-lg);
+}

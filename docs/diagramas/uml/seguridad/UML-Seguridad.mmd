@@ -1,0 +1,73 @@
+classDiagram
+direction LR
+class Rol {
+  -RoleId id
+  -String nombre
+  -Set~Permiso~ permisos
+  -Boolean activo
+  +permite(permiso: Permiso) Boolean
+  +agregarPermiso(permiso: Permiso) void
+  +revocarPermiso(permiso: Permiso) void
+  +desactivar() void
+}
+class Usuario {
+  -UserId id
+  -String nombreCompleto
+  -Email correoNormalizado
+  -PasswordHash hashCredencial
+  -EstadoCuenta estadoCuenta
+  -Instant fechaRegistro
+  -ZoneId zonaHoraria
+  +cambiarNombre(nombre: String) void
+  +cambiarCorreo(correo: Email) void
+  +suspender(motivo: String) void
+  +reactivar() void
+  +puedeOperar() Boolean
+  +asignarRol(rol: Rol) void
+}
+class Sesion {
+  -SessionId id
+  -TokenDigest tokenDigest
+  -Instant emitidaEn
+  -Instant expiraEn
+  -Instant? revocadaEn
+  -ClientContext contextoCliente
+  +estaVigente(ahora: Instant) Boolean
+  +revocar(instante: Instant) void
+  +renovar(nuevaExpiracion: Instant) void
+}
+class ServicioAutenticacion {
+  <<service>>
+  +registrar(datos: RegistroUsuario) Usuario
+  +iniciarSesion(correo: Email, secreto: Secret) Sesion
+  +cerrarSesion(sesion: Sesion) void
+  +validarSesion(token: Token) Usuario
+}
+class Auditoria {
+  -AuditEventId id
+  -UserId? actorId
+  -AuditAction accion
+  -String tipoRecurso
+  -String? idRecurso
+  -Instant instante
+  -ResultadoOperacion resultado
+  -CorrelationId correlacionId
+  -Map~String:Scalar~ detalleSeguro
+  +registrar(evento: AuditEvent) Auditoria
+  +filtrar(criterio: CriterioAuditoria) Page~Auditoria~
+  +verificarIntegridad() Boolean
+}
+class ServicioAuditoria {
+  <<service>>
+  +registrarEvento(evento: AuditEvent) Auditoria
+  +consultar(criterio: CriterioAuditoria) Page~Auditoria~
+  +verificarCadena(rango: Periodo) ResultadoIntegridad
+}
+Rol "1" -- "0..*" Usuario : asigna
+Usuario "1" *-- "0..*" Sesion : sesiones
+Usuario "0..1" -- "0..*" Auditoria : actor
+ServicioAutenticacion ..> Usuario : verifica identidad
+ServicioAutenticacion ..> Rol : consulta permisos
+ServicioAutenticacion ..> Sesion : crea y revoca
+ServicioAutenticacion ..> ServicioAuditoria : emite eventos
+ServicioAuditoria ..> Auditoria : registra y consulta

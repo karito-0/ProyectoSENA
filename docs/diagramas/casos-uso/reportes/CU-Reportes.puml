@@ -1,0 +1,31 @@
+﻿@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+actor "Usuario" as U
+rectangle "FinanSmart - Reportes" {
+ usecase "Consultar Balance General" as UC023
+ usecase "Consultar Ingresos Totales" as UC024
+ usecase "Consultar Gastos Totales" as UC025
+ usecase "Consultar Gastos por Categoría" as UC026
+ usecase "Generar Reporte Mensual" as UC027
+ usecase "Generar Gráfica Comparativa" as UC028
+ usecase "Calcular Tasa de Ahorro" as UC029
+ usecase "Exportar Reportes" as UC030
+}
+U --> UC023
+U --> UC024
+U --> UC025
+U --> UC026
+U --> UC027
+U --> UC028
+U --> UC029
+U --> UC030
+UC027 ..> UC023 : <<include>>
+UC027 ..> UC024 : <<include>>
+UC027 ..> UC025 : <<include>>
+UC027 ..> UC026 : <<include>>
+UC027 ..> UC029 : <<include>>
+UC028 ..> UC027 : <<extend>>
+UC030 ..> UC027 : <<extend>>
+@enduml

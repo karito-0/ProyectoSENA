@@ -1,0 +1,11 @@
+﻿flowchart LR
+V["Visitante"]
+U["Usuario"]
+subgraph MOD["FinanSmart - Autenticación"]
+UC001(("UC001 Registrar Usuario"))
+UC002(("UC002 Iniciar Sesión"))
+UC003(("UC003 Cerrar Sesión"))
+end
+V --- UC001
+U --- UC002
+U --- UC003

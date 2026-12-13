@@ -1,0 +1,248 @@
+/* ============================================================
+   FinanSmart — Components
+   Capa 4: componentes UI agnósticos de vista.
+   ============================================================ */
+
+/* ---------- Botones ---------- */
+.btn,
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0 var(--space-5);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background var(--transition-base), border-color var(--transition-base),
+    box-shadow var(--transition-base), transform var(--transition-base), color var(--transition-base);
+}
+.btn svg, .button svg { width: 16px; height: 16px; flex: 0 0 auto; }
+
+/* .button sin variante = primario (compatibilidad con vistas legacy) */
+.button {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-hover));
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, .3);
+}
+.button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, .4);
+}
+
+.btn-primary,
+.button.btn-primary {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-hover));
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, .3);
+}
+.btn-primary:hover, .button.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, .4);
+  text-decoration: none;
+}
+
+.btn-secondary,
+.button.btn-secondary {
+  background: var(--bg-surface-soft);
+  border-color: var(--border-strong);
+  color: var(--text-main);
+}
+.btn-secondary:hover, .button.btn-secondary:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-muted);
+}
+.btn-ghost:hover { background: rgba(148, 163, 184, .12); color: var(--text-main); text-decoration: none; }
+
+.btn-danger {
+  background: var(--color-danger-soft);
+  border-color: rgba(239, 68, 68, .35);
+  color: var(--color-danger-ink);
+}
+.btn-danger:hover { background: #FECACA; text-decoration: none; }
+
+.btn-success {
+  background: var(--color-emerald-soft);
+  border-color: rgba(16, 185, 129, .35);
+  color: var(--color-emerald-ink);
+}
+.btn-success:hover { background: #A7F3D0; text-decoration: none; }
+
+.link-button {
+  padding: var(--space-3) 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* ---------- Formularios ---------- */
+.form-group { display: flex; flex-direction: column; gap: var(--space-2); }
+.form-group > label,
+.field > label {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: .02em;
+}
+
+.input,
+.select,
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  color: var(--text-main);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+.input:focus, .select:focus,
+.field input:focus, .field select:focus, .field textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, .15);
+}
+.field textarea { padding: var(--space-3); min-height: 96px; resize: vertical; }
+.field { display: grid; gap: var(--space-2); }
+
+.form-error,
+.notice-error {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-danger-soft);
+  color: var(--color-danger-ink);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+.notice {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-primary-soft);
+  color: var(--color-primary-hover);
+  font-size: var(--text-sm);
+}
+
+/* ---------- Tarjeta genérica ---------- */
+.card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: var(--space-6);
+}
+.card-head { margin-bottom: var(--space-4); }
+.card-head h2 { font-size: var(--text-md); }
+.card-head p { margin-top: var(--space-1); font-size: var(--text-sm); color: var(--text-muted); }
+
+/* ---------- Badges ---------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: .01em;
+  white-space: nowrap;
+}
+.badge-success, .badge-ok { background: var(--color-emerald-soft); color: var(--color-emerald-ink); }
+.badge-warning, .badge-alerta { background: var(--color-warning-soft); color: var(--color-warning-ink); }
+.badge-danger, .badge-excedido, .badge-overdue { background: var(--color-danger-soft); color: var(--color-danger-ink); }
+.badge-info, .badge-info-blue { background: var(--color-primary-soft); color: var(--color-primary-hover); }
+.badge-neutral { background: #F1F5F9; color: var(--text-muted); border: 1px solid var(--border-subtle); }
+
+/* ---------- KPI ---------- */
+.kpi-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-5) var(--space-5);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+.kpi-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+.kpi-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.kpi-label { font-size: var(--text-sm); font-weight: 600; color: var(--text-muted); }
+.kpi-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  flex: 0 0 auto;
+}
+.kpi-icon svg { width: 20px; height: 20px; display: block; }
+.kpi-icon.icon-green, .icon-green { background: var(--color-emerald-soft); color: var(--color-emerald-ink); }
+.kpi-icon.icon-red, .icon-red { background: var(--color-danger-soft); color: var(--color-danger-ink); }
+.kpi-icon.icon-blue, .icon-blue { background: var(--color-primary-soft); color: var(--color-primary-hover); }
+.kpi-icon.icon-amber, .icon-amber { background: var(--color-warning-soft); color: var(--color-warning-ink); }
+.kpi-value { font-size: var(--text-xl); font-weight: 800; letter-spacing: -.02em; color: var(--text-main); }
+.kpi-card small { color: var(--text-faint); font-size: var(--text-xs); }
+
+/* ---------- Barra de progreso ---------- */
+.progress-bar {
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface-soft);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+}
+.progress-bar > span,
+.progress-fill {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--color-emerald), #34D399);
+  transition: width var(--transition-slow);
+}
+.progress-bar.status-alerta .progress-fill,
+.progress-fill.status-alerta { background: linear-gradient(90deg, var(--color-warning), #FBBF24); }
+.progress-bar.status-excedido .progress-fill,
+.progress-fill.status-excedido { background: linear-gradient(90deg, var(--color-danger), #F87171); }
+
+/* ---------- Tabla ---------- */
+.table-wrapper { overflow-x: auto; border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: var(--space-3) var(--space-4); text-align: left; border-bottom: 1px solid var(--border-subtle); }
+th { color: var(--text-muted); font-size: var(--text-xs); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; background: var(--bg-surface-soft); }
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:hover { background: var(--bg-surface-soft); }
+
+/* ---------- Estado vacío ---------- */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-12) var(--space-6);
+  text-align: center;
+  color: var(--text-muted);
+}
+.empty-state svg { width: 48px; height: 48px; color: var(--text-faint); }
+.empty-state strong { color: var(--text-main); font-size: var(--text-base); }
+.empty-state span { font-size: var(--text-sm); max-width: 42ch; }

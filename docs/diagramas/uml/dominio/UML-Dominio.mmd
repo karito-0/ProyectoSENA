@@ -1,0 +1,152 @@
+classDiagram
+direction LR
+class Usuario {
+  -UserId id
+  -String nombreCompleto
+  -Email correoNormalizado
+  -PasswordHash hashCredencial
+  -EstadoCuenta estadoCuenta
+  -Instant fechaRegistro
+  -ZoneId zonaHoraria
+  +cambiarNombre(nombre: String) void
+  +cambiarCorreo(correo: Email) void
+  +suspender(motivo: String) void
+  +reactivar() void
+  +puedeOperar() Boolean
+  +asignarRol(rol: Rol) void
+}
+class Categoria {
+  -CategoryId id
+  -String nombre
+  -TipoMovimiento tipoMovimiento
+  -String? descripcion
+  -ColorToken color
+  -Boolean activa
+  +renombrar(nombre: String) void
+  +activar() void
+  +desactivar() void
+  +admite(tipo: TipoMovimiento) Boolean
+}
+class Movimiento {
+  -MovementId id
+  -TipoMovimiento tipo
+  -LocalDate fecha
+  -Decimal montoCOP
+  -String descripcion
+  -Instant creadoEn
+  -Instant actualizadoEn
+  -EstadoRegistro estado
+  +editarDetalle(fecha: LocalDate, categoría: Categoria, descripción: String) void
+  +corregirMonto(monto: Decimal) void
+  +esIngreso() Boolean
+  +esGasto() Boolean
+  +perteneceA(usuarioId: UserId) Boolean
+  +aplicarCriterio(criterio: CriterioMovimiento) Boolean
+}
+class Periodo {
+  <<value object>>
+  -LocalDate inicio
+  -LocalDate finExclusivo
+  -GranularidadPeriodo granularidad
+  +contiene(fecha: LocalDate) Boolean
+  +traslapa(otro: Periodo) Boolean
+  +cantidadMesesRestantes(desde: LocalDate) Integer
+  +validar() void
+}
+class Presupuesto {
+  -BudgetId id
+  -Decimal montoLimiteCOP
+  -Periodo periodo
+  -Decimal gastadoCOP
+  -Decimal porcentajeUso
+  -EstadoPresupuesto estado
+  -Instant actualizadoEn
+  +recalcularConsumo(movimientos: Collection<Movimiento>) Decimal
+  +calcularPorcentaje() Decimal
+  +derivarEstado() EstadoPresupuesto
+  +actualizarLimite(monto: Decimal) void
+  +aplicaA(movimiento: Movimiento) Boolean
+}
+class Meta {
+  -GoalId id
+  -String nombre
+  -Decimal objetivoCOP
+  -Decimal ahorradoCOP
+  -LocalDate fechaObjetivo
+  -EstadoMeta estado
+  -Decimal porcentajeAvance
+  +registrarAporte(aporte: AporteMeta) void
+  +recalcularAvance() Decimal
+  +sugerirAporteMensual(fechaCorte: LocalDate) Decimal
+  +actualizarObjetivo(monto: Decimal, fecha: LocalDate) void
+  +verificarCumplimiento() Boolean
+  +cerrarPorCumplimiento() void
+}
+class AporteMeta {
+  -ContributionId id
+  -Decimal montoCOP
+  -LocalDate fecha
+  -String? nota
+  +validarMonto() void
+  +cambiarNota(nota: String) void
+  +esPosteriorA(fechaCorte: LocalDate) Boolean
+}
+class Reporte {
+  -ReportId id
+  -Periodo periodo
+  -Instant generadoEn
+  -Decimal ingresosCOP
+  -Decimal gastosCOP
+  -Decimal balanceCOP
+  -Decimal? tasaAhorro
+  -Map~CategoriaId:Decimal~ gastosPorCategoria
+  -List~PuntoSerie~ series
+  +calcularBalance() Decimal
+  +calcularTasaAhorro() Decimal?
+  +desglosarPorCategoria() Map~CategoriaId:Decimal~
+  +aFormato(formato: FormatoExportacion) Exportable
+}
+class ServicioReporte {
+  <<service>>
+  +generar(usuario: Usuario, periodo: Periodo) Reporte
+  +comparar(usuario: Usuario, periodos: List<Periodo>) List~Reporte~
+  +exportar(reporte: Reporte, formato: FormatoExportacion) Exportable
+}
+class MotorRecomendaciones {
+  <<service>>
+  +generarPara(usuario: Usuario, corte: LocalDate) List~Recomendacion~
+  +evaluarPresupuesto(presupuesto: Presupuesto) List~IndicadorFinanciero~
+  +evaluarMeta(meta: Meta) List~IndicadorFinanciero~
+  +explicarIndicadores(indicadores: List<IndicadorFinanciero>) String
+}
+class Recomendacion {
+  -RecommendationId id
+  -TipoRecomendacion tipo
+  -String titulo
+  -String explicacion
+  -Prioridad prioridad
+  -Instant generadaEn
+  -Instant? vigenteHasta
+  -List~IndicadorFinanciero~ evidencias
+  +estaVigente(ahora: Instant) Boolean
+  +explicar() String
+  +invalidar(motivo: String) void
+}
+Usuario "1" -- "0..*" Movimiento : propietario
+Usuario "1" -- "0..*" Presupuesto : propietario
+Usuario "1" -- "0..*" Meta : propietario
+Usuario "1" -- "0..*" Reporte : solicita
+Usuario "1" -- "0..*" Recomendacion : recibe
+Categoria "1" -- "0..*" Movimiento : clasifica
+Categoria "1" -- "0..*" Presupuesto : limita
+Presupuesto "1" *-- "1" Periodo : periodo de vigencia
+Reporte "1" *-- "1" Periodo : periodo consultado
+Meta "1" *-- "0..*" AporteMeta : historial
+ServicioReporte ..> Movimiento : agrega
+ServicioReporte ..> Categoria : desglosa
+ServicioReporte ..> Periodo : filtra
+ServicioReporte ..> Reporte : construye
+MotorRecomendaciones ..> Presupuesto : evalua
+MotorRecomendaciones ..> Meta : evalua
+MotorRecomendaciones ..> Reporte : consulta indicadores
+MotorRecomendaciones ..> Recomendacion : genera

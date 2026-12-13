@@ -1,0 +1,45 @@
+@startuml Normalizacion-General
+title FinanSmart — Proceso de normalización según el DER aprobado
+left to right direction
+skinparam shadowing false
+skinparam packageStyle rectangle
+
+package "Modelo Inicial · valores y colecciones del UML" {
+  rectangle "ROLES\npermisos como conjunto" as MI_ROLES
+  rectangle "SESIONES\nClientContext" as MI_SESION
+  rectangle "REPORTES\ngastosPorCategoria · series" as MI_REPORTE
+  rectangle "RECOMENDACIONES\nevidencias" as MI_REC
+  rectangle "AUDITORIAS\ndetalleSeguro" as MI_AUD
+  rectangle "DIAGRAMAS_GENESIS\nmodulos · baselineRefs" as MI_DIA
+}
+
+package "1FN · atributos atómicos y grupos separados" {
+  rectangle "ROLES · PERMISOS · ROLES_PERMISOS\nUSUARIOS · SESIONES · SESION_CONTEXTO" as F1_ID
+  rectangle "CATEGORIAS · MOVIMIENTOS · PRESUPUESTOS\nMETAS · APORTES_META" as F1_FIN
+  rectangle "REPORTES · REPORTE_GASTOS_CATEGORIA\nREPORTE_SERIES" as F1_REP
+  rectangle "RECOMENDACIONES · RECOMENDACION_EVIDENCIAS" as F1_REC
+  rectangle "CURSOS · CONSEJOS" as F1_CONT
+  rectangle "AUDITORIAS · AUDITORIA_DETALLES" as F1_AUD
+  rectangle "DOCUMENTOS_GENESIS · DIAGRAMAS_GENESIS\nDIAGRAMA_MODULOS · DIAGRAMA_REQUISITOS" as F1_GEN
+}
+
+package "2FN · dependencia de la clave completa" {
+  rectangle "PK simple\nAtributos dependen de la PK\n16 relaciones cumplen 2FN" as F2_SIMPLE
+  rectangle "PK compuestas sin dependencia parcial\nROLES_PERMISOS · SESION_CONTEXTO\nREPORTE_GASTOS_CATEGORIA · REPORTE_SERIES\nRECOMENDACION_EVIDENCIAS · AUDITORIA_DETALLES\nDIAGRAMA_MODULOS · DIAGRAMA_REQUISITOS" as F2_COMP
+}
+
+package "3FN · evaluación del DER aprobado" {
+  rectangle "22 relaciones sin dependencia\ntransitiva declarada" as F3_OK
+  rectangle "MOVIMIENTOS\ncategoria_id → tipo" as F3_MOV #FFF1F0
+  rectangle "REPORTES\n(ingresos_cop, gastos_cop) →\nbalance_cop, tasa_ahorro" as F3_REP #FFF1F0
+  rectangle "El DER actual no alcanza\n3FN completa" as F3_RES #FFF1F0
+}
+
+MI --> F1 : descomponer colecciones y Periodo
+F1 --> F2 : verificar claves parciales
+F2 --> F3 : revisar determinantes no clave
+F2_SIMPLE --> F3_OK
+F2_COMP --> F3_OK
+F3_MOV --> F3_RES
+F3_REP --> F3_RES
+@enduml

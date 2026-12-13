@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0F172A">
+  <meta name="description" content="Inicia sesión en FinanSmart y toma el control de tus finanzas personales.">
+  <title>Iniciar sesión | FinanSmart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles/tokens.css">
+  <link rel="stylesheet" href="../../styles/base.css">
+  <link rel="stylesheet" href="../../styles/components.css">
+  <link rel="stylesheet" href="auth.css">
+</head>
+<body class="auth-page auth-split-page">
+
+  <main class="auth-split">
+
+    <section class="auth-form-panel" aria-label="Inicio de sesión">
+      <a class="auth-back" href="../../../index.html">← Volver a FinanSmart</a>
+
+      <div class="auth-brand">
+        <span class="auth-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </span>
+        <span class="auth-brand-name">Finan<span>Smart</span></span>
+      </div>
+
+      <header class="auth-heading">
+        <h1>Qué bueno verte</h1>
+        <p>Ingresa para revisar tus finanzas.</p>
+      </header>
+
+      <form data-auth-form="login" class="auth-form" novalidate>
+        <label class="auth-field">
+          <span class="auth-label">Correo electrónico</span>
+          <input name="correo" type="email" autocomplete="email" placeholder="ejemplo@correo.com" required>
+        </label>
+
+        <label class="auth-field">
+          <span class="auth-label">Contraseña</span>
+          <span class="password-wrap">
+            <input name="password" type="password" autocomplete="current-password" placeholder="••••••••" required>
+            <button type="button" class="password-toggle" data-password-toggle aria-label="Mostrar contraseña" aria-pressed="false">
+              <svg class="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg class="icon-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-10-8-10-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 10 8 10 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+            </button>
+          </span>
+        </label>
+
+        <p class="auth-error" data-auth-error role="alert"></p>
+
+        <div class="auth-row">
+          <label class="auth-remember">
+            <input type="checkbox" name="recordarme">
+            <span>Recordarme</span>
+          </label>
+          <a class="auth-forgot" href="#">¿Olvidaste tu contraseña?</a>
+        </div>
+
+        <button class="button auth-submit" type="submit">Iniciar sesión</button>
+      </form>
+
+      <p class="auth-switch">¿Aún no tienes cuenta? <a href="register.html">Regístrate</a></p>
+    </section>
+
+    <aside class="auth-brand-panel" aria-hidden="true">
+      <div class="brand-panel-inner">
+        <p class="brand-kicker">FinanSmart</p>
+        <h2>El control de tu dinero empieza por entenderlo.</h2>
+        <p class="brand-copy">Registra tus movimientos, define presupuestos y alcanza tus metas de ahorro con una guía clara en cada paso.</p>
+
+        <div class="brand-stats">
+          <div class="brand-stat">
+            <strong>+40%</strong>
+            <span>de usuarios reducen sus gastos impulsivos en el primer mes</span>
+          </div>
+          <div class="brand-stat">
+            <strong>6 meses</strong>
+            <span>de tendencia financiera para tomar mejores decisiones</span>
+          </div>
+        </div>
+
+        <div class="brand-card">
+          <div class="brand-card-row">
+            <span>Meta: Fondo de emergencia</span>
+            <strong>68%</strong>
+          </div>
+          <div class="brand-progress"><span style="width:68%"></span></div>
+          <div class="brand-card-row small">
+            <span>Aporte mensual sugerido</span>
+            <strong>$350.000</strong>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+  </main>
+
+  <script type="module" src="auth.js"></script>
+</body>
+</html>

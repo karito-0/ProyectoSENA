@@ -1,0 +1,42 @@
+flowchart LR
+    subgraph MI["Modelo Inicial · valores y colecciones del UML"]
+        MI_ROLES["ROLES<br/>permisos como conjunto"]
+        MI_SESION["SESIONES<br/>ClientContext"]
+        MI_REPORTE["REPORTES<br/>gastosPorCategoria · series"]
+        MI_REC["RECOMENDACIONES<br/>evidencias"]
+        MI_AUD["AUDITORIAS<br/>detalleSeguro"]
+        MI_DIA["DIAGRAMAS_GENESIS<br/>modulos · baselineRefs"]
+    end
+
+    subgraph F1["1FN · atributos atómicos y grupos separados"]
+        F1_ID["ROLES · PERMISOS · ROLES_PERMISOS<br/>USUARIOS · SESIONES · SESION_CONTEXTO"]
+        F1_FIN["CATEGORIAS · MOVIMIENTOS · PRESUPUESTOS<br/>METAS · APORTES_META"]
+        F1_REP["REPORTES · REPORTE_GASTOS_CATEGORIA<br/>REPORTE_SERIES"]
+        F1_REC["RECOMENDACIONES · RECOMENDACION_EVIDENCIAS"]
+        F1_CONT["CURSOS · CONSEJOS"]
+        F1_AUD["AUDITORIAS · AUDITORIA_DETALLES"]
+        F1_GEN["DOCUMENTOS_GENESIS · DIAGRAMAS_GENESIS<br/>DIAGRAMA_MODULOS · DIAGRAMA_REQUISITOS"]
+    end
+
+    subgraph F2["2FN · dependencia de la clave completa"]
+        F2_SIMPLE["PK simple: atributos dependen de la PK<br/>Las 16 relaciones simples cumplen 2FN"]
+        F2_COMP["PK compuestas sin dependencia parcial:<br/>ROLES_PERMISOS · SESION_CONTEXTO<br/>REPORTE_GASTOS_CATEGORIA · REPORTE_SERIES<br/>RECOMENDACION_EVIDENCIAS · AUDITORIA_DETALLES<br/>DIAGRAMA_MODULOS · DIAGRAMA_REQUISITOS"]
+    end
+
+    subgraph F3["3FN · evaluación del DER aprobado"]
+        F3_OK["22 relaciones sin dependencia transitiva<br/>declarada en el DER"]
+        F3_MOV["MOVIMIENTOS<br/>categoria_id → tipo"]
+        F3_REP["REPORTES<br/>(ingresos_cop, gastos_cop) →<br/>balance_cop, tasa_ahorro"]
+        F3_RES["El DER actual no alcanza 3FN completa"]
+    end
+
+    MI -->|Descomponer colecciones y Periodo| F1
+    F1 -->|Verificar claves parciales| F2
+    F2 -->|Revisar determinantes no clave| F3
+    F2_SIMPLE --> F3_OK
+    F2_COMP --> F3_OK
+    F3_MOV --> F3_RES
+    F3_REP --> F3_RES
+
+    classDef exception fill:#fff1f0,stroke:#b42318,color:#7a271a,stroke-width:2px
+    class F3_MOV,F3_REP,F3_RES exception

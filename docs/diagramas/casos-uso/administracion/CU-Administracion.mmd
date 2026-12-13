@@ -1,0 +1,23 @@
+﻿flowchart LR
+A["Administrador"]
+SYSTEM["Sistema FinanSmart"]
+subgraph MOD["FinanSmart - Administración"]
+UC034(("UC034 Gestionar Usuarios"))
+UC035(("UC035 Gestionar Categorías"))
+UC036(("UC036 Gestionar Cursos"))
+UC037(("UC037 Gestionar Consejos"))
+UC038(("UC038 Consultar Auditoría"))
+UC039(("UC039 Consultar Estadísticas Globales"))
+UC043(("UC043 Registrar evento de auditoría"))
+end
+A --- UC034
+A --- UC035
+A --- UC036
+A --- UC037
+A --- UC038
+A --- UC039
+SYSTEM --- UC043
+UC034 -. include .-> UC043
+UC035 -. include .-> UC043
+UC036 -. include .-> UC043
+UC037 -. include .-> UC043

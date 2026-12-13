@@ -1,0 +1,1 @@
+export const genesisRoute = '/genesis';

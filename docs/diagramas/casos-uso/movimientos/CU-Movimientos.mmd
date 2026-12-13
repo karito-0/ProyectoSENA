@@ -1,0 +1,18 @@
+﻿flowchart LR
+U["Usuario"]
+subgraph MOD["FinanSmart - Movimientos"]
+UC004(("UC004 Registrar Ingreso"))
+UC005(("UC005 Registrar Gasto"))
+UC006(("UC006 Editar Movimiento"))
+UC007(("UC007 Eliminar Movimiento"))
+UC008(("UC008 Consultar Historial de Movimientos"))
+UC009(("UC009 Buscar Movimientos"))
+UC010(("UC010 Filtrar Movimientos"))
+end
+U --- UC004
+U --- UC005
+U --- UC006
+U --- UC007
+U --- UC008
+U --- UC009
+U --- UC010

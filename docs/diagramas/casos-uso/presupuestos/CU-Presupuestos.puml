@@ -1,0 +1,22 @@
+﻿@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+actor "Usuario" as U
+rectangle "FinanSmart - Presupuestos" {
+ usecase "Crear Presupuesto" as UC011
+ usecase "Editar Presupuesto" as UC012
+ usecase "Eliminar Presupuesto" as UC013
+ usecase "Calcular Consumo de Presupuesto" as UC014
+ usecase "Generar Estado de Presupuesto" as UC015
+ usecase "Visualizar Estado de Presupuesto" as UC016
+}
+U --> UC011
+U --> UC012
+U --> UC013
+U --> UC014
+U --> UC015
+U --> UC016
+UC016 ..> UC014 : <<include>>
+UC016 ..> UC015 : <<include>>
+@enduml

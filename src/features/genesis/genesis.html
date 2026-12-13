@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0F172A">
+  <meta name="description" content="Génesis de FinanSmart: visor de la documentación del proyecto — fundamentos funcionales y técnicos de la plataforma.">
+  <title>Génesis | FinanSmart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles/tokens.css">
+  <link rel="stylesheet" href="../../styles/base.css">
+  <link rel="stylesheet" href="genesis.css">
+</head>
+<body class="genesis-page">
+
+  <header class="genesis-nav">
+    <div class="genesis-container genesis-nav__inner">
+      <a class="brand genesis-nav__brand" href="../../../index.html">Finan<span class="brand__accent">Smart</span></a>
+      <a class="genesis-nav__back" href="../usuario/dashboard.html">← Volver al inicio</a>
+    </div>
+  </header>
+
+  <div class="genesis-container genesis-hero">
+    <p class="eyebrow">Documento vivo del proyecto</p>
+    <h1 class="genesis-hero__title">Génesis de FinanSmart</h1>
+    <p class="genesis-hero__subtitle">Fundamentos funcionales y técnicos de la plataforma.</p>
+  </div>
+
+  <div class="genesis-container genesis-layout">
+    <aside class="genesis-sidebar" aria-label="Documentos del proyecto">
+      <p class="genesis-sidebar__title">Documentación</p>
+      <nav class="genesis-sidebar__nav" id="doc-index" aria-label="Índice de documentos"></nav>
+    </aside>
+
+    <article class="genesis-doc" id="doc-viewer" aria-live="polite">
+      <div class="genesis-doc__loading" id="doc-loading">
+        <div class="genesis-doc__spinner" aria-hidden="true"></div>
+        <p>Cargando documento…</p>
+      </div>
+    </article>
+  </div>
+
+  <footer class="genesis-footer">
+    <div class="genesis-container">
+      <p class="genesis-footer__copy">© 2026 FinanSmart — Documento vivo del proyecto.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+  <script type="module" src="genesis.js"></script>
+</body>
+</html>

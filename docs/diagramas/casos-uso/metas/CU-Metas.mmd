@@ -1,0 +1,18 @@
+﻿flowchart LR
+U["Usuario"]
+subgraph MOD["FinanSmart - Metas"]
+UC017(("UC017 Crear Meta de Ahorro"))
+UC018(("UC018 Editar Meta"))
+UC019(("UC019 Eliminar Meta"))
+UC020(("UC020 Registrar Aporte"))
+UC021(("UC021 Calcular Avance de Meta"))
+UC022(("UC022 Calcular Aporte Mensual"))
+end
+U --- UC017
+U --- UC018
+U --- UC019
+U --- UC020
+U --- UC021
+U --- UC022
+UC020 -. include .-> UC021
+UC022 -. extend .-> UC021

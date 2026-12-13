@@ -1,0 +1,28 @@
+﻿@startuml
+left to right direction
+skinparam packageStyle rectangle
+actor Visitante as V
+actor Usuario as U
+actor Administrador as A
+rectangle "FinanSmart" {
+ usecase "Autenticación" as M1
+ usecase "Movimientos" as M2
+ usecase "Presupuestos" as M3
+ usecase "Metas" as M4
+ usecase "Reportes" as M5
+ usecase "Aprendizaje" as M6
+ usecase "Administración" as M7
+ usecase "Génesis" as M8
+}
+V --> M1
+V --> M6
+V --> M8
+U --> M1
+U --> M2
+U --> M3
+U --> M4
+U --> M5
+U --> M6
+U --> M8
+A --> M7
+@enduml

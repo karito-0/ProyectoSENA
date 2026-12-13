@@ -1,0 +1,27 @@
+﻿@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+actor "Administrador" as A
+actor "Sistema FinanSmart" as SYS
+rectangle "FinanSmart - Administración" {
+ usecase "Gestionar Usuarios" as UC034
+ usecase "Gestionar Categorías" as UC035
+ usecase "Gestionar Cursos" as UC036
+ usecase "Gestionar Consejos" as UC037
+ usecase "Consultar Auditoría" as UC038
+ usecase "Consultar Estadísticas Globales" as UC039
+ usecase "Registrar evento de auditoría" as UC043
+}
+A --> UC034
+A --> UC035
+A --> UC036
+A --> UC037
+A --> UC038
+A --> UC039
+SYS --> UC043
+UC034 ..> UC043 : <<include>>
+UC035 ..> UC043 : <<include>>
+UC036 ..> UC043 : <<include>>
+UC037 ..> UC043 : <<include>>
+@enduml

@@ -1,0 +1,18 @@
+﻿flowchart LR
+U["Usuario"]
+subgraph MOD["FinanSmart - Presupuestos"]
+UC011(("UC011 Crear Presupuesto"))
+UC012(("UC012 Editar Presupuesto"))
+UC013(("UC013 Eliminar Presupuesto"))
+UC014(("UC014 Calcular Consumo de Presupuesto"))
+UC015(("UC015 Generar Estado de Presupuesto"))
+UC016(("UC016 Visualizar Estado de Presupuesto"))
+end
+U --- UC011
+U --- UC012
+U --- UC013
+U --- UC014
+U --- UC015
+U --- UC016
+UC016 -. include .-> UC014
+UC016 -. include .-> UC015

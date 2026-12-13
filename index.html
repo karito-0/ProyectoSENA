@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0F172A">
+  <meta name="description" content="FinanSmart: educación financiera y control de tus finanzas en Colombia. Organiza tus ingresos, gastos, presupuestos y metas de ahorro en un solo lugar.">
+  <title>FinanSmart — Organiza tus finanzas y avanza hacia tus metas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./src/styles/tokens.css">
+  <link rel="stylesheet" href="./src/styles/base.css">
+  <link rel="stylesheet" href="./src/styles/landing.css">
+</head>
+<body class="landing">
+
+  <header class="navbar">
+    <div class="container navbar__container">
+      <a class="brand navbar__brand" href="./index.html" aria-label="FinanSmart — inicio">Finan<span class="brand__accent">Smart</span></a>
+      <nav class="navbar__links" aria-label="Navegación principal">
+        <a class="navbar__link" href="./src/features/genesis/genesis.html">Conoce el proyecto</a>
+      </nav>
+      <div class="navbar__actions">
+        <a class="btn btn--secondary" href="./src/features/auth/login.html">Iniciar sesión</a>
+        <a class="btn btn--primary" href="./src/features/auth/register.html">Crear una cuenta</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow">Educación financiera para Colombia</p>
+          <h1 class="hero__title">Organiza tus finanzas y avanza hacia tus metas</h1>
+          <p class="hero__subtitle">
+            Registra tus ingresos y gastos en pesos colombianos, controla tus presupuestos por periodo
+            y haz seguimiento a tus metas de ahorro. FinanSmart te ayuda a tomar mejores decisiones
+            con tu dinero, paso a paso.
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--primary btn--lg" href="./src/features/auth/register.html">Crear una cuenta</a>
+            <a class="btn btn--secondary btn--lg" href="./src/features/auth/login.html">Iniciar sesión</a>
+          </div>
+          <ul class="hero__points">
+            <li>Sin instalaciones</li>
+            <li>Montos en COP</li>
+            <li>Metas y presupuestos</li>
+          </ul>
+        </div>
+
+        <div class="hero__visual" aria-hidden="true">
+          <div class="mockup__card mockup__card--balance">
+            <div class="mockup__top">
+              <span>Balance disponible</span>
+              <span class="mockup__avatar">FS</span>
+            </div>
+            <strong class="mockup__amount">$2.940.000</strong>
+            <div class="mockup__stats">
+              <div class="mockup__stat"><small>Ingresos</small><b class="mockup__delta mockup__delta--income">+$3.000.000</b></div>
+              <div class="mockup__stat"><small>Gastos</small><b class="mockup__delta mockup__delta--expense">−$60.000</b></div>
+            </div>
+          </div>
+
+          <div class="mockup__card mockup__card--goal">
+            <div class="mockup__head">
+              <span>Meta de ahorro</span>
+              <b>Viaje 2027</b>
+            </div>
+            <div class="mockup__progress"><span style="width:16.67%"></span></div>
+            <div class="mockup__foot">
+              <small>$500.000 ahorrados</small>
+              <small>de $3.000.000</small>
+            </div>
+          </div>
+
+          <div class="mockup__card mockup__card--budget">
+            <div class="mockup__head">
+              <span>Presupuesto · Otros</span>
+              <b>30%</b>
+            </div>
+            <div class="mockup__progress"><span class="mockup__bar--amber" style="width:30%"></span></div>
+            <small class="mockup__note">$60.000 de $200.000</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="features" id="proyecto">
+      <div class="container">
+        <header class="features__head">
+          <p class="eyebrow">¿Qué ofrece FinanSmart?</p>
+          <h2 class="features__title">Todo lo que necesitas para ordenar tu dinero</h2>
+          <p class="features__subtitle">Cuatro herramientas sencillas que trabajan juntas para que entiendas y controles tus finanzas personales.</p>
+        </header>
+
+        <div class="features__grid">
+          <article class="feature-card">
+            <div class="feature-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><circle cx="18" cy="15" r="3"/></svg>
+            </div>
+            <h3 class="feature-card__title">Control de movimientos</h3>
+            <p class="feature-card__text">Registra ingresos y gastos en COP con fecha, categoría y descripción. Filtra, edita y consulta tu actividad reciente en cualquier momento.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+            </div>
+            <h3 class="feature-card__title">Presupuestos por periodo</h3>
+            <p class="feature-card__text">Define límites de gasto por categoría y mes. FinanSmart calcula tu avance y te avisa cuando estás cerca del tope o lo superas.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M8.5 12.5 7 21l5-3 5 3-1.5-8.5"/></svg>
+            </div>
+            <h3 class="feature-card__title">Metas de ahorro</h3>
+            <p class="feature-card__text">Crea metas con fecha objetivo, registra aportes y sigue el porcentaje de avance. Recibe una sugerencia de aporte mensual.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg>
+            </div>
+            <h3 class="feature-card__title">Educación financiera</h3>
+            <p class="feature-card__text">Cursos, consejos prácticos y recomendaciones personalizadas para que cada decisión con tu dinero sea más informada.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </nmain>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a class="brand" href="./index.html">Finan<span class="brand__accent">Smart</span></a>
+        <p>Educación financiera y control de finanzas personales en Colombia.</p>
+      </div>
+      <nav class="footer__links" aria-label="Enlaces rápidos">
+        <a class="footer__link" href="./index.html">Inicio</a>
+        <a class="footer__link" href="./src/features/genesis/genesis.html">Conoce el proyecto</a>
+        <a class="footer__link" href="./src/features/auth/login.html">Iniciar sesión</a>
+        <a class="footer__link" href="./src/features/auth/register.html">Crear una cuenta</a>
+      </nav>
+    </div>
+    <div class="container footer__copy">
+      <p>© 2026 FinanSmart. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

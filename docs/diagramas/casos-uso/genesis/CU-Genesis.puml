@@ -1,0 +1,15 @@
+﻿@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+actor "Visitante" as V
+actor "Usuario" as U
+rectangle "FinanSmart - Génesis" {
+ usecase "Visualizar Requisitos del Sistema" as UC040
+ usecase "Visualizar Modelado del Sistema" as UC041
+ usecase "Visualizar Arquitectura y Base de Datos" as UC042
+}
+V --> UC040
+V --> UC041
+V --> UC042
+@enduml

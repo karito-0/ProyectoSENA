@@ -1,0 +1,79 @@
+@startuml UML-Seguridad
+title FinanSmart — UML seguridad
+left to right direction
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+skinparam shadowing false
+
+class Rol {
+  -id: RoleId
+  -nombre: String
+  -permisos: Set<Permiso>
+  -activo: Boolean
+  +permite(permiso: Permiso): Boolean
+  +agregarPermiso(permiso: Permiso): void
+  +revocarPermiso(permiso: Permiso): void
+  +desactivar(): void
+}
+class Usuario {
+  -id: UserId
+  -nombreCompleto: String
+  -correoNormalizado: Email
+  -hashCredencial: PasswordHash
+  -estadoCuenta: EstadoCuenta
+  -fechaRegistro: Instant
+  -zonaHoraria: ZoneId
+  +cambiarNombre(nombre: String): void
+  +cambiarCorreo(correo: Email): void
+  +suspender(motivo: String): void
+  +reactivar(): void
+  +puedeOperar(): Boolean
+  +asignarRol(rol: Rol): void
+}
+class Sesion {
+  -id: SessionId
+  -tokenDigest: TokenDigest
+  -emitidaEn: Instant
+  -expiraEn: Instant
+  -revocadaEn: Instant?
+  -contextoCliente: ClientContext
+  +estaVigente(ahora: Instant): Boolean
+  +revocar(instante: Instant): void
+  +renovar(nuevaExpiracion: Instant): void
+}
+class ServicioAutenticacion <<service>> {
+  +registrar(datos: RegistroUsuario): Usuario
+  +iniciarSesion(correo: Email, secreto: Secret): Sesion
+  +cerrarSesion(sesion: Sesion): void
+  +validarSesion(token: Token): Usuario
+}
+class Auditoria {
+  -id: AuditEventId
+  -actorId: UserId?
+  -accion: AuditAction
+  -tipoRecurso: String
+  -idRecurso: String?
+  -instante: Instant
+  -resultado: ResultadoOperacion
+  -correlacionId: CorrelationId
+  -detalleSeguro: Map<String, Scalar>
+  +registrar(evento: AuditEvent): Auditoria
+  +filtrar(criterio: CriterioAuditoria): Page<Auditoria>
+  +verificarIntegridad(): Boolean
+}
+class ServicioAuditoria <<service>> {
+  +registrarEvento(evento: AuditEvent): Auditoria
+  +consultar(criterio: CriterioAuditoria): Page<Auditoria>
+  +verificarCadena(rango: Periodo): ResultadoIntegridad
+}
+
+Rol "1" -- "0..*" Usuario : asigna
+Usuario "1" *-- "0..*" Sesion : sesiones
+Usuario "0..1" -- "0..*" Auditoria : actor
+ServicioAutenticacion ..> Usuario : verifica identidad
+ServicioAutenticacion ..> Rol : consulta permisos
+ServicioAutenticacion ..> Sesion : crea y revoca
+ServicioAutenticacion ..> ServicioAuditoria : emite eventos
+ServicioAuditoria ..> Auditoria : registra y consulta
+
+@enduml

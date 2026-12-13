@@ -1,0 +1,123 @@
+/* ============================================================
+   FinanSmart — Administración (admin-page)
+   Usa el shell global (.app-shell + .sidebar) de layout.css.
+   ============================================================ */
+
+.admin-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+/* ---------- Secciones ---------- */
+.admin-section { scroll-margin-top: var(--space-6); }
+.admin-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+.admin-section-head h2 { font-size: var(--text-md); }
+
+/* ---------- Estadísticas KPI ---------- */
+.admin-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--space-4);
+}
+
+/* ---------- Formularios (feature-form) ---------- */
+.feature-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--space-3);
+  align-items: end;
+  margin-bottom: var(--space-4);
+  padding: var(--space-4);
+  background: var(--bg-surface-soft);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+.feature-form .btn { justify-self: start; }
+
+input[type="color"].input {
+  min-height: 44px;
+  padding: 4px;
+  cursor: pointer;
+}
+input[type="color"].input::-webkit-color-swatch-wrapper { padding: 0; }
+input[type="color"].input::-webkit-color-swatch { border: none; border-radius: 8px; }
+input[type="color"].input::-moz-color-swatch { border: none; border-radius: 8px; }
+
+/* ---------- Listas ---------- */
+.admin-list { list-style: none; margin: 0; padding: 0; }
+
+.admin-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: var(--text-sm);
+}
+.admin-row:last-child { border-bottom: 0; }
+
+.admin-row-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  flex: 1 1 220px;
+}
+.admin-row-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.admin-row-title { display: flex; align-items: center; gap: var(--space-2); }
+.admin-row-sub { color: var(--text-muted); font-size: var(--text-xs); }
+.badge-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: flex-start; }
+
+.admin-row-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+.btn-sm {
+  min-height: 34px;
+  padding: 0 var(--space-3);
+  font-size: var(--text-xs);
+}
+
+/* Muestra del color de categoría */
+.color-swatch {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  border: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+}
+
+/* Auditoría: filas de una sola línea */
+.admin-list-plain li {
+  padding: var(--space-2) 0;
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  border-bottom: 1px dashed var(--border-subtle);
+  overflow-wrap: anywhere;
+}
+.admin-list-plain li:last-child { border-bottom: 0; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .admin-content .feature-form { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .admin-content .feature-form { grid-template-columns: 1fr; }
+  .admin-row-actions { justify-content: flex-start; width: 100%; }
+  .admin-stats-grid { grid-template-columns: repeat(2, 1fr); }
+}

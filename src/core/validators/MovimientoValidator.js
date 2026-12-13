@@ -1,0 +1,3 @@
+export default class MovimientoValidator {
+  static validate(value) { const errors = {}; if (!['ingreso', 'gasto'].includes(value.tipo)) errors.tipo = 'Selecciona ingreso o gasto.'; if (!Number.isFinite(Number(value.monto)) || Number(value.monto) <= 0) errors.monto = 'El monto debe ser mayor que cero.'; if (!value.categoriaId) errors.categoriaId = 'Selecciona una categoría.'; if (!value.fecha || Number.isNaN(Date.parse(value.fecha))) errors.fecha = 'Selecciona una fecha válida.'; if (!String(value.descripcion || '').trim()) errors.descripcion = 'Escribe una descripción.'; return { valid: !Object.keys(errors).length, errors }; }
+}

@@ -1,0 +1,118 @@
+/* ============================================================
+   FinanSmart — Aprendizaje (learn-page)
+   Solo reglas exclusivas de la vista. El chrome (sidebar,
+   topbar, botones, tokens) viene de src/styles/.
+   ============================================================ */
+
+.learn-page [hidden] { display: none !important; }
+
+/* ---------- Filtros ---------- */
+.learn-page .filter-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+.learn-page .filter-tab {
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 13.5px;
+  font-weight: 600;
+  transition: all .18s ease;
+}
+.learn-page .filter-tab:hover { border-color: var(--blue); color: var(--blue); }
+.learn-page .filter-tab.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+/* ---------- Grid de tarjetas ---------- */
+.learn-page .learning-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 20px;
+}
+
+.learn-page .learn-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.learn-page .learn-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lift);
+  border-color: var(--border-strong);
+}
+
+.learn-page .learn-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 30px;
+}
+
+.learn-page .learn-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .01em;
+}
+.learn-page .learn-badge svg { width: 14px; height: 14px; flex: 0 0 auto; }
+.learn-page .badge-course { background: var(--blue-soft); color: var(--blue-dark); }
+.learn-page .badge-tip { background: var(--green-soft); color: var(--green-ink); }
+.learn-page .badge-rec { background: var(--violet-soft); color: #6D28D9; }
+
+.learn-page .learn-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--faint);
+  white-space: nowrap;
+}
+.learn-page .learn-meta svg { width: 13px; height: 13px; }
+
+.learn-page .learn-title { font-size: 18px; color: var(--ink); }
+.learn-page .learn-desc {
+  color: #475569;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.learn-page .learn-card-foot {
+  margin-top: auto;
+  padding-top: 8px;
+}
+.learn-page .learn-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--blue);
+  text-decoration: none;
+  transition: gap .18s ease, color .18s ease;
+}
+.learn-page .learn-link svg { width: 15px; height: 15px; }
+.learn-page .learn-link:hover { color: var(--blue-dark); gap: 10px; }
+
+/* ---------- Responsive (solo reglas de vista) ---------- */
+@media (max-width: 560px) {
+  .learn-page .learning-grid { grid-template-columns: 1fr; }
+}

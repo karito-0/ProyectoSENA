@@ -1,0 +1,15 @@
+﻿@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+actor "Visitante" as V
+actor "Usuario" as U
+rectangle "FinanSmart - Autenticación" {
+ usecase "Registrar Usuario" as UC001
+ usecase "Iniciar Sesión" as UC002
+ usecase "Cerrar Sesión" as UC003
+}
+V --> UC001
+U --> UC002
+U --> UC003
+@enduml

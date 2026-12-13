@@ -1,0 +1,245 @@
+/* ============================================================
+   FinanSmart — Presupuestos (pres-page)
+   Solo reglas exclusivas de la vista. El chrome (sidebar,
+   topbar, botones, tokens) viene de src/styles/.
+   ============================================================ */
+
+/* ---------- Leyenda semáforo ---------- */
+.pres-page .legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.pres-page .legend-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .4rem .85rem;
+  border-radius: 999px;
+  font-size: .8rem;
+  font-weight: 700;
+  border: 1px solid transparent;
+}
+.pres-page .legend-badge i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.pres-page .legend-badge.status-ok { background: rgba(16, 185, 129, .12); color: #059669; }
+.pres-page .legend-badge.status-alerta { background: rgba(245, 158, 11, .14); color: #D97706; }
+.pres-page .legend-badge.status-excedido { background: rgba(239, 68, 68, .12); color: #DC2626; }
+
+/* ---------- Formulario ---------- */
+.pres-page .budget-form { margin: 1.5rem 0; }
+
+.pres-page .budget-card {
+  padding: 1.5rem 1.6rem;
+  background: var(--fs-card);
+  border: 1px solid var(--fs-border);
+  border-radius: var(--fs-radius);
+  box-shadow: var(--fs-shadow);
+}
+
+.pres-page .form-head {
+  margin-bottom: 1.1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--fs-border);
+}
+.pres-page .form-head h2 {
+  margin: 0;
+  color: var(--fs-ink);
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -.02em;
+}
+.pres-page .form-head p {
+  margin: .3rem 0 0;
+  color: var(--fs-muted);
+  font-size: .85rem;
+}
+
+.pres-page .budget-fields {
+  display: grid;
+  grid-template-columns: 1fr 180px 1fr auto;
+  gap: .85rem;
+  align-items: end;
+}
+.pres-page .budget-fields label {
+  display: grid;
+  gap: .4rem;
+  color: var(--fs-ink);
+  font-size: .85rem;
+  font-weight: 600;
+}
+.pres-page .budget-fields input,
+.pres-page .budget-fields select {
+  width: 100%;
+  min-height: 44px;
+  padding: .65rem .85rem;
+  border: 1.5px solid var(--fs-border);
+  border-radius: 12px;
+  background: var(--fs-card);
+  color: var(--fs-ink);
+  font: inherit;
+  font-size: .92rem;
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+.pres-page .budget-fields input::placeholder { color: #94A3B8; }
+.pres-page .budget-fields input:focus,
+.pres-page .budget-fields select:focus {
+  outline: none;
+  border-color: var(--fs-blue);
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, .12);
+}
+.pres-page .budget-fields .button {
+  min-height: 44px;
+  padding: .65rem 1.3rem;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--fs-blue), var(--fs-blue-dark));
+  color: #fff;
+  font-size: .92rem;
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, .28);
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+}
+.pres-page .budget-fields .button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(37, 99, 235, .36);
+  filter: brightness(1.05);
+  text-decoration: none;
+}
+
+/* ---------- Grid de presupuestos ---------- */
+.pres-page .budget-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.1rem;
+}
+
+.pres-page .budget-item {
+  display: grid;
+  gap: .7rem;
+  padding: 1.35rem 1.4rem;
+  background: var(--fs-card);
+  border: 1px solid var(--fs-border);
+  border-radius: var(--fs-radius);
+  box-shadow: var(--fs-shadow);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.pres-page .budget-item:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--fs-shadow-lg);
+}
+
+.pres-page .budget-item-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: .75rem;
+}
+.pres-page .budget-item-head h3 {
+  margin: 0;
+  color: var(--fs-ink);
+  font-size: 1.02rem;
+  font-weight: 800;
+  letter-spacing: -.02em;
+}
+
+.pres-page .budget-badge {
+  flex: none;
+  padding: .3rem .75rem;
+  border-radius: 999px;
+  font-size: .75rem;
+  font-weight: 800;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+}
+.pres-page .budget-badge.status-ok { background: rgba(16, 185, 129, .14); color: #059669; }
+.pres-page .budget-badge.status-alerta { background: rgba(245, 158, 11, .16); color: #D97706; }
+.pres-page .budget-badge.status-excedido { background: rgba(239, 68, 68, .13); color: #DC2626; }
+
+.pres-page .budget-period {
+  margin: 0;
+  color: var(--fs-muted);
+  font-size: .82rem;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+.pres-page .budget-amounts { margin: 0; color: var(--fs-body); font-size: .9rem; }
+.pres-page .budget-amounts strong { color: var(--fs-ink); font-size: 1.15rem; font-weight: 800; }
+
+.pres-page .budget-progress {
+  height: 9px;
+  border-radius: 999px;
+  background: var(--fs-border);
+  overflow: hidden;
+}
+.pres-page .progress-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  transition: width .4s ease;
+}
+.pres-page .progress-fill.status-ok { background: linear-gradient(90deg, #34D399, var(--fs-emerald)); }
+.pres-page .progress-fill.status-alerta { background: linear-gradient(90deg, #FBBF24, var(--fs-amber)); }
+.pres-page .progress-fill.status-excedido { background: linear-gradient(90deg, #F87171, var(--fs-red)); }
+
+.pres-page .budget-pct { margin: 0; color: var(--fs-muted); font-size: .8rem; }
+
+.pres-page .budget-actions {
+  display: flex;
+  gap: .5rem;
+  padding-top: .6rem;
+  border-top: 1px solid #F1F5F9;
+}
+.pres-page .row-action {
+  padding: .45rem .9rem;
+  border: 1px solid var(--fs-border);
+  border-radius: 9px;
+  background: var(--fs-card);
+  color: var(--fs-body);
+  font: inherit;
+  font-size: .82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color .18s ease, color .18s ease, background-color .18s ease;
+}
+.pres-page .row-action:hover {
+  border-color: var(--fs-blue);
+  color: var(--fs-blue);
+  background: rgba(37, 99, 235, .05);
+}
+.pres-page .row-action.danger:hover {
+  border-color: var(--fs-red);
+  color: #DC2626;
+  background: rgba(239, 68, 68, .05);
+}
+
+/* ---------- Estado vacío ---------- */
+.pres-page .budget-empty {
+  grid-column: 1 / -1;
+  display: grid;
+  justify-items: center;
+  gap: .6rem;
+  padding: 3rem 1.5rem;
+  background: var(--fs-card);
+  border: 1px dashed var(--fs-border);
+  border-radius: var(--fs-radius);
+  text-align: center;
+}
+.pres-page .budget-empty svg { width: 56px; height: 56px; color: #CBD5E1; }
+.pres-page .budget-empty strong { color: var(--fs-ink); font-size: 1.05rem; }
+.pres-page .budget-empty p { margin: 0; color: var(--fs-muted); font-size: .9rem; }
+
+/* ---------- Responsive (solo reglas de vista) ---------- */
+@media (max-width: 1100px) {
+  .pres-page .budget-fields { grid-template-columns: 1fr 1fr; }
+  .pres-page .budget-fields .button { justify-self: start; }
+}
+
+@media (max-width: 640px) {
+  .pres-page .budget-fields { grid-template-columns: 1fr; }
+  .pres-page .budget-fields .button { justify-self: stretch; }
+}

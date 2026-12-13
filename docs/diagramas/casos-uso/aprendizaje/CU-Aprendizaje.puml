@@ -1,0 +1,14 @@
+﻿@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+actor "Usuario" as U
+rectangle "FinanSmart - Aprendizaje" {
+ usecase "Consultar Consejos Financieros" as UC031
+ usecase "Consultar Cursos" as UC032
+ usecase "Consultar Recomendaciones Inteligentes" as UC033
+}
+U --> UC031
+U --> UC032
+U --> UC033
+@enduml

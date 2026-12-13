@@ -1,0 +1,98 @@
+@startuml UML-Administracion
+title FinanSmart — UML administracion
+left to right direction
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+skinparam shadowing false
+
+class Usuario {
+  -id: UserId
+  -nombreCompleto: String
+  -correoNormalizado: Email
+  -hashCredencial: PasswordHash
+  -estadoCuenta: EstadoCuenta
+  -fechaRegistro: Instant
+  -zonaHoraria: ZoneId
+  +cambiarNombre(nombre: String): void
+  +cambiarCorreo(correo: Email): void
+  +suspender(motivo: String): void
+  +reactivar(): void
+  +puedeOperar(): Boolean
+  +asignarRol(rol: Rol): void
+}
+class Rol {
+  -id: RoleId
+  -nombre: String
+  -permisos: Set<Permiso>
+  -activo: Boolean
+  +permite(permiso: Permiso): Boolean
+  +agregarPermiso(permiso: Permiso): void
+  +revocarPermiso(permiso: Permiso): void
+  +desactivar(): void
+}
+class Categoria {
+  -id: CategoryId
+  -nombre: String
+  -tipoMovimiento: TipoMovimiento
+  -descripcion: String?
+  -color: ColorToken
+  -activa: Boolean
+  +renombrar(nombre: String): void
+  +activar(): void
+  +desactivar(): void
+  +admite(tipo: TipoMovimiento): Boolean
+}
+class Curso {
+  -id: CourseId
+  -titulo: String
+  -descripcion: String
+  -nivel: NivelCurso
+  -duracionMinutos: Integer
+  -uriContenido: URI
+  -estadoPublicacion: EstadoPublicacion
+  +publicar(): void
+  +retirar(motivo: String): void
+  +editarContenido(contenido: CourseContent): void
+  +estaDisponible(fecha: LocalDate): Boolean
+}
+class Consejo {
+  -id: AdviceId
+  -titulo: String
+  -contenido: String
+  -tema: TemaFinanciero
+  -vigenciaDesde: LocalDate
+  -vigenciaHasta: LocalDate?
+  -estadoPublicacion: EstadoPublicacion
+  +publicar(): void
+  +retirar(motivo: String): void
+  +vigenteEn(fecha: LocalDate): Boolean
+  +editar(datos: AdviceContent): void
+}
+class Auditoria {
+  -id: AuditEventId
+  -actorId: UserId?
+  -accion: AuditAction
+  -tipoRecurso: String
+  -idRecurso: String?
+  -instante: Instant
+  -resultado: ResultadoOperacion
+  -correlacionId: CorrelationId
+  -detalleSeguro: Map<String, Scalar>
+  +registrar(evento: AuditEvent): Auditoria
+  +filtrar(criterio: CriterioAuditoria): Page<Auditoria>
+  +verificarIntegridad(): Boolean
+}
+class ServicioAuditoria <<service>> {
+  +registrarEvento(evento: AuditEvent): Auditoria
+  +consultar(criterio: CriterioAuditoria): Page<Auditoria>
+  +verificarCadena(rango: Periodo): ResultadoIntegridad
+}
+
+Rol "1" -- "0..*" Usuario : asigna
+Usuario "0..1" -- "0..*" Auditoria : actor
+ServicioAuditoria ..> Auditoria : registra y consulta
+Usuario ..> Categoria : gestiona con rol autorizado
+Usuario ..> Curso : gestiona con rol autorizado
+Usuario ..> Consejo : gestiona con rol autorizado
+
+@enduml

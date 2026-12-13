@@ -1,0 +1,22 @@
+﻿@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+actor "Usuario" as U
+rectangle "FinanSmart - Movimientos" {
+ usecase "Registrar Ingreso" as UC004
+ usecase "Registrar Gasto" as UC005
+ usecase "Editar Movimiento" as UC006
+ usecase "Eliminar Movimiento" as UC007
+ usecase "Consultar Historial de Movimientos" as UC008
+ usecase "Buscar Movimientos" as UC009
+ usecase "Filtrar Movimientos" as UC010
+}
+U --> UC004
+U --> UC005
+U --> UC006
+U --> UC007
+U --> UC008
+U --> UC009
+U --> UC010
+@enduml

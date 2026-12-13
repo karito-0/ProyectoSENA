@@ -1,0 +1,35 @@
+classDiagram
+direction LR
+class DocumentoGenesis {
+  -ArtifactId id
+  -String titulo
+  -TipoDocumento tipoDocumento
+  -String version
+  -URI uriFuente
+  -Instant actualizadoEn
+  -EstadoPublicacion estado
+  +publicar() void
+  +retirar(motivo: String) void
+  +obtenerReferencia(formato: FormatoDocumento) URI
+  +estaDisponible() Boolean
+}
+class DiagramaGenesis {
+  -TipoDiagrama tipoDiagrama
+  -FormatoDiagrama formatoFuente
+  -URI uriFuenteEditable
+  -URI? uriRender
+  -Set~ModuloSistema~ modulos
+  -Set~RequirementId~ baselineRefs
+  +resolverRender(formato: FormatoImagen) URI?
+  +listarTrazabilidad() Set~RequirementId~
+  +validarCorrespondencia() ResultadoValidacion
+}
+class ServicioGenesis {
+  <<service>>
+  +listarDocumentos(tipo: TipoDocumento?) List~DocumentoGenesis~
+  +obtenerDiagrama(id: ArtifactId, formato: FormatoDocumento) URI
+  +validarTrazabilidad(id: ArtifactId) ResultadoValidacion
+}
+DiagramaGenesis --|> DocumentoGenesis : especializa
+ServicioGenesis ..> DocumentoGenesis : consulta
+ServicioGenesis ..> DiagramaGenesis : resuelve

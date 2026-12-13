@@ -1,0 +1,1 @@
+export const CATEGORIES = Object.freeze({ ingreso: ['Salario', 'Ventas', 'Inversiones', 'Otros ingresos'], gasto: ['Alimentación', 'Vivienda', 'Transporte', 'Salud', 'Educación', 'Entretenimiento', 'Servicios', 'Otros'] });

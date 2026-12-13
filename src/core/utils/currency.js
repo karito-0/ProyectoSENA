@@ -1,0 +1,2 @@
+export const formatCOP = (amount) => new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 }).format(Number(amount) || 0);
+export const parseCOP = (value) => { const parsed = Number(String(value).replace(/[^\d,-]/g, '').replace(',', '.')); if (!Number.isFinite(parsed) || parsed < 0) throw new TypeError('Ingresa un monto válido en COP.'); return Math.round(parsed); };

@@ -1,0 +1,27 @@
+﻿flowchart LR
+U["Usuario"]
+subgraph MOD["FinanSmart - Reportes"]
+UC023(("UC023 Consultar Balance General"))
+UC024(("UC024 Consultar Ingresos Totales"))
+UC025(("UC025 Consultar Gastos Totales"))
+UC026(("UC026 Consultar Gastos por Categoría"))
+UC027(("UC027 Generar Reporte Mensual"))
+UC028(("UC028 Generar Gráfica Comparativa"))
+UC029(("UC029 Calcular Tasa de Ahorro"))
+UC030(("UC030 Exportar Reportes"))
+end
+U --- UC023
+U --- UC024
+U --- UC025
+U --- UC026
+U --- UC027
+U --- UC028
+U --- UC029
+U --- UC030
+UC027 -. include .-> UC023
+UC027 -. include .-> UC024
+UC027 -. include .-> UC025
+UC027 -. include .-> UC026
+UC027 -. include .-> UC029
+UC028 -. extend .-> UC027
+UC030 -. extend .-> UC027

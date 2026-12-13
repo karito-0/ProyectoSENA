@@ -1,0 +1,207 @@
+erDiagram
+    ROLES ||--o{ USUARIOS : asigna
+    ROLES ||--o{ ROLES_PERMISOS : concede
+    PERMISOS ||--o{ ROLES_PERMISOS : integra
+    USUARIOS ||--o{ SESIONES : posee
+    SESIONES ||--o{ SESION_CONTEXTO : contiene
+    USUARIOS ||--o{ MOVIMIENTOS : registra
+    CATEGORIAS ||--o{ MOVIMIENTOS : clasifica
+    USUARIOS ||--o{ PRESUPUESTOS : define
+    CATEGORIAS ||--o{ PRESUPUESTOS : limita
+    USUARIOS ||--o{ METAS : persigue
+    METAS ||--o{ APORTES_META : recibe
+    USUARIOS ||--o{ REPORTES : genera
+    REPORTES ||--o{ REPORTE_GASTOS_CATEGORIA : agrega
+    CATEGORIAS ||--o{ REPORTE_GASTOS_CATEGORIA : dimensiona
+    REPORTES ||--o{ REPORTE_SERIES : captura
+    USUARIOS ||--o{ RECOMENDACIONES : recibe
+    RECOMENDACIONES ||--o{ RECOMENDACION_EVIDENCIAS : explica
+    USUARIOS o|--o{ AUDITORIAS : actua
+    AUDITORIAS ||--o{ AUDITORIA_DETALLES : detalla
+    DOCUMENTOS_GENESIS ||--o| DIAGRAMAS_GENESIS : especializa
+    DIAGRAMAS_GENESIS ||--o{ DIAGRAMA_MODULOS : clasifica
+    DIAGRAMAS_GENESIS ||--o{ DIAGRAMA_REQUISITOS : traza
+
+    ROLES {
+        bigint id PK
+        string nombre UK
+        boolean activo
+    }
+    PERMISOS {
+        string codigo PK
+        string descripcion
+    }
+    ROLES_PERMISOS {
+        bigint rol_id PK, FK
+        string permiso_codigo PK, FK
+    }
+    USUARIOS {
+        bigint id PK
+        bigint rol_id FK
+        string nombre_completo
+        string correo_normalizado UK
+        string hash_credencial
+        string estado_cuenta
+        datetime fecha_registro
+        string zona_horaria
+    }
+    SESIONES {
+        bigint id PK
+        bigint usuario_id FK
+        string token_digest UK
+        datetime emitida_en
+        datetime expira_en
+        datetime? revocada_en
+    }
+    SESION_CONTEXTO {
+        bigint sesion_id PK, FK
+        string clave PK
+        string tipo_valor
+        string valor_escalar
+    }
+    CATEGORIAS {
+        bigint id PK
+        string nombre
+        string tipo_movimiento
+        string? descripcion
+        string color
+        boolean activa
+    }
+    MOVIMIENTOS {
+        bigint id PK
+        bigint usuario_id FK
+        bigint categoria_id FK
+        string tipo
+        date fecha
+        decimal monto_cop
+        string descripcion
+        datetime creado_en
+        datetime actualizado_en
+        string estado
+    }
+    PRESUPUESTOS {
+        bigint id PK
+        bigint usuario_id FK
+        bigint categoria_id FK
+        decimal monto_limite_cop
+        date periodo_inicio
+        date periodo_fin_exclusivo
+        string periodo_granularidad
+        datetime actualizado_en
+    }
+    METAS {
+        bigint id PK
+        bigint usuario_id FK
+        string nombre
+        decimal objetivo_cop
+        date fecha_objetivo
+        string estado
+    }
+    APORTES_META {
+        bigint id PK
+        bigint meta_id FK
+        decimal monto_cop
+        date fecha
+        string? nota
+    }
+    REPORTES {
+        bigint id PK
+        bigint usuario_id FK
+        date periodo_inicio
+        date periodo_fin_exclusivo
+        string periodo_granularidad
+        datetime generado_en
+        decimal ingresos_cop
+        decimal gastos_cop
+        decimal balance_cop
+        decimal? tasa_ahorro
+    }
+    REPORTE_GASTOS_CATEGORIA {
+        bigint reporte_id PK, FK
+        bigint categoria_id PK, FK
+        decimal gasto_cop
+    }
+    REPORTE_SERIES {
+        bigint reporte_id PK, FK
+        string serie_codigo PK
+        date punto_inicio PK
+        date punto_fin_exclusivo
+        decimal valor
+    }
+    RECOMENDACIONES {
+        bigint id PK
+        bigint usuario_id FK
+        string tipo
+        string titulo
+        string explicacion
+        string prioridad
+        datetime generada_en
+        datetime? vigente_hasta
+    }
+    RECOMENDACION_EVIDENCIAS {
+        bigint recomendacion_id PK, FK
+        integer orden PK
+        string indicador_codigo
+        string tipo_valor
+        string valor_escalar
+        string? unidad
+        string? descripcion
+    }
+    CURSOS {
+        bigint id PK
+        string titulo
+        string descripcion
+        string nivel
+        integer duracion_minutos
+        string uri_contenido
+        string estado_publicacion
+    }
+    CONSEJOS {
+        bigint id PK
+        string titulo
+        string contenido
+        string tema
+        date vigencia_desde
+        date? vigencia_hasta
+        string estado_publicacion
+    }
+    AUDITORIAS {
+        bigint id PK
+        bigint? actor_usuario_id FK
+        string accion
+        string tipo_recurso
+        string? id_recurso "referencia logica, no FK"
+        datetime instante
+        string resultado
+        string correlacion_id
+    }
+    AUDITORIA_DETALLES {
+        bigint auditoria_id PK, FK
+        string clave PK
+        string tipo_valor
+        string valor_escalar
+    }
+    DOCUMENTOS_GENESIS {
+        bigint id PK
+        string titulo
+        string tipo_documento
+        string version
+        string uri_fuente
+        datetime actualizado_en
+        string estado
+    }
+    DIAGRAMAS_GENESIS {
+        bigint documento_id PK, FK
+        string tipo_diagrama
+        string formato_fuente
+        string uri_fuente_editable
+        string? uri_render
+    }
+    DIAGRAMA_MODULOS {
+        bigint documento_id PK, FK
+        string modulo PK
+    }
+    DIAGRAMA_REQUISITOS {
+        bigint documento_id PK, FK
+        string requisito_codigo PK "referencia documental"
+    }

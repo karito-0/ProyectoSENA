@@ -1,0 +1,4 @@
+USE finansmart;
+INSERT INTO ROLES(nombre,activo) VALUES ('usuario',TRUE),('administrador',TRUE);
+INSERT INTO CATEGORIAS(nombre,tipo_movimiento,color,activa) VALUES ('Salario','INGRESO','#27904F',TRUE),('Ventas','INGRESO','#15569B',TRUE),('Alimentación','GASTO','#D97706',TRUE),('Vivienda','GASTO','#0B3A6B',TRUE),('Transporte','GASTO','#BE2B2B',TRUE),('Salud','GASTO','#27904F',TRUE),('Educación','GASTO','#15569B',TRUE),('Otros','GASTO','#61728A',TRUE);
+INSERT INTO CONSEJOS(titulo,contenido,tema,vigencia_desde,estado_publicacion) VALUES ('Registra cada gasto','Anota tus gastos el mismo día para reconocer patrones de consumo.','presupuesto',CURDATE(),'PUBLICADO'),('Ahorra primero','Programa un aporte a tus metas al recibir ingresos.','ahorro',CURDATE(),'PUBLICADO'),('Compara opciones','Antes de adquirir un producto financiero, compara costos y condiciones.','decisiones',CURDATE(),'PUBLICADO');

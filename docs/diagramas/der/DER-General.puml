@@ -1,0 +1,243 @@
+@startuml DER-General
+title FinanSmart — Modelo Entidad–Relación lógico
+hide circle
+skinparam linetype ortho
+skinparam shadowing false
+
+entity ROLES {
+  * id : bigint <<PK>>
+  --
+  nombre : string <<UK>>
+  activo : boolean
+}
+entity PERMISOS {
+  * codigo : string <<PK>>
+  --
+  descripcion : string
+}
+entity ROLES_PERMISOS {
+  * rol_id : bigint <<PK, FK>>
+  * permiso_codigo : string <<PK, FK>>
+}
+entity USUARIOS {
+  * id : bigint <<PK>>
+  --
+  rol_id : bigint <<FK>>
+  nombre_completo : string
+  correo_normalizado : string <<UK>>
+  hash_credencial : string
+  estado_cuenta : string
+  fecha_registro : datetime
+  zona_horaria : string
+}
+entity SESIONES {
+  * id : bigint <<PK>>
+  --
+  usuario_id : bigint <<FK>>
+  token_digest : string <<UK>>
+  emitida_en : datetime
+  expira_en : datetime
+  revocada_en : datetime?
+}
+entity SESION_CONTEXTO {
+  * sesion_id : bigint <<PK, FK>>
+  * clave : string <<PK>>
+  --
+  tipo_valor : string
+  valor_escalar : string
+}
+entity CATEGORIAS {
+  * id : bigint <<PK>>
+  --
+  nombre : string
+  tipo_movimiento : string
+  descripcion : string?
+  color : string
+  activa : boolean
+}
+entity MOVIMIENTOS {
+  * id : bigint <<PK>>
+  --
+  usuario_id : bigint <<FK>>
+  categoria_id : bigint <<FK>>
+  tipo : string
+  fecha : date
+  monto_cop : decimal
+  descripcion : string
+  creado_en : datetime
+  actualizado_en : datetime
+  estado : string
+}
+entity PRESUPUESTOS {
+  * id : bigint <<PK>>
+  --
+  usuario_id : bigint <<FK>>
+  categoria_id : bigint <<FK>>
+  monto_limite_cop : decimal
+  periodo_inicio : date
+  periodo_fin_exclusivo : date
+  periodo_granularidad : string
+  actualizado_en : datetime
+}
+entity METAS {
+  * id : bigint <<PK>>
+  --
+  usuario_id : bigint <<FK>>
+  nombre : string
+  objetivo_cop : decimal
+  fecha_objetivo : date
+  estado : string
+}
+entity APORTES_META {
+  * id : bigint <<PK>>
+  --
+  meta_id : bigint <<FK>>
+  monto_cop : decimal
+  fecha : date
+  nota : string?
+}
+entity REPORTES {
+  * id : bigint <<PK>>
+  --
+  usuario_id : bigint <<FK>>
+  periodo_inicio : date
+  periodo_fin_exclusivo : date
+  periodo_granularidad : string
+  generado_en : datetime
+  ingresos_cop : decimal
+  gastos_cop : decimal
+  balance_cop : decimal
+  tasa_ahorro : decimal?
+}
+entity REPORTE_GASTOS_CATEGORIA {
+  * reporte_id : bigint <<PK, FK>>
+  * categoria_id : bigint <<PK, FK>>
+  --
+  gasto_cop : decimal
+}
+entity REPORTE_SERIES {
+  * reporte_id : bigint <<PK, FK>>
+  * serie_codigo : string <<PK>>
+  * punto_inicio : date <<PK>>
+  --
+  punto_fin_exclusivo : date
+  valor : decimal
+}
+entity RECOMENDACIONES {
+  * id : bigint <<PK>>
+  --
+  usuario_id : bigint <<FK>>
+  tipo : string
+  titulo : string
+  explicacion : string
+  prioridad : string
+  generada_en : datetime
+  vigente_hasta : datetime?
+}
+entity RECOMENDACION_EVIDENCIAS {
+  * recomendacion_id : bigint <<PK, FK>>
+  * orden : integer <<PK>>
+  --
+  indicador_codigo : string
+  tipo_valor : string
+  valor_escalar : string
+  unidad : string?
+  descripcion : string?
+}
+entity CURSOS {
+  * id : bigint <<PK>>
+  --
+  titulo : string
+  descripcion : string
+  nivel : string
+  duracion_minutos : integer
+  uri_contenido : string
+  estado_publicacion : string
+}
+entity CONSEJOS {
+  * id : bigint <<PK>>
+  --
+  titulo : string
+  contenido : string
+  tema : string
+  vigencia_desde : date
+  vigencia_hasta : date?
+  estado_publicacion : string
+}
+entity AUDITORIAS {
+  * id : bigint <<PK>>
+  --
+  actor_usuario_id : bigint? <<FK>>
+  accion : string
+  tipo_recurso : string
+  id_recurso : string?
+  instante : datetime
+  resultado : string
+  correlacion_id : string
+}
+entity AUDITORIA_DETALLES {
+  * auditoria_id : bigint <<PK, FK>>
+  * clave : string <<PK>>
+  --
+  tipo_valor : string
+  valor_escalar : string
+}
+entity DOCUMENTOS_GENESIS {
+  * id : bigint <<PK>>
+  --
+  titulo : string
+  tipo_documento : string
+  version : string
+  uri_fuente : string
+  actualizado_en : datetime
+  estado : string
+}
+entity DIAGRAMAS_GENESIS {
+  * documento_id : bigint <<PK, FK>>
+  --
+  tipo_diagrama : string
+  formato_fuente : string
+  uri_fuente_editable : string
+  uri_render : string?
+}
+entity DIAGRAMA_MODULOS {
+  * documento_id : bigint <<PK, FK>>
+  * modulo : string <<PK>>
+}
+entity DIAGRAMA_REQUISITOS {
+  * documento_id : bigint <<PK, FK>>
+  * requisito_codigo : string <<PK>>
+}
+
+ROLES ||--o{ USUARIOS : asigna
+ROLES ||--o{ ROLES_PERMISOS : concede
+PERMISOS ||--o{ ROLES_PERMISOS : integra
+USUARIOS ||--o{ SESIONES : posee
+SESIONES ||--o{ SESION_CONTEXTO : contiene
+USUARIOS ||--o{ MOVIMIENTOS : registra
+CATEGORIAS ||--o{ MOVIMIENTOS : clasifica
+USUARIOS ||--o{ PRESUPUESTOS : define
+CATEGORIAS ||--o{ PRESUPUESTOS : limita
+USUARIOS ||--o{ METAS : persigue
+METAS ||--o{ APORTES_META : recibe
+USUARIOS ||--o{ REPORTES : genera
+REPORTES ||--o{ REPORTE_GASTOS_CATEGORIA : agrega
+CATEGORIAS ||--o{ REPORTE_GASTOS_CATEGORIA : dimensiona
+REPORTES ||--o{ REPORTE_SERIES : captura
+USUARIOS ||--o{ RECOMENDACIONES : recibe
+RECOMENDACIONES ||--o{ RECOMENDACION_EVIDENCIAS : explica
+USUARIOS o|--o{ AUDITORIAS : actua
+AUDITORIAS ||--o{ AUDITORIA_DETALLES : detalla
+DOCUMENTOS_GENESIS ||--o| DIAGRAMAS_GENESIS : especializa
+DIAGRAMAS_GENESIS ||--o{ DIAGRAMA_MODULOS : clasifica
+DIAGRAMAS_GENESIS ||--o{ DIAGRAMA_REQUISITOS : traza
+
+note bottom of PRESUPUESTOS
+  El período es valor compuesto, no entidad.
+  Gasto y estado son derivados de MOVIMIENTOS.
+end note
+note bottom of AUDITORIAS
+  tipo_recurso + id_recurso es referencia lógica,
+  no una FK polimórfica.
+end note
+@enduml
