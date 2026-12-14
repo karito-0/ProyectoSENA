@@ -37,7 +37,7 @@ Requisitos: JDK 17, Maven 3.8+ y MySQL 8.0+.
    | `DB_PORT` | Puerto de MySQL | `3306` |
    | `DB_NAME` | Nombre de la base de datos | `finansmart` |
    | `DB_USER` | Usuario de MySQL | `karoll` |
-   | `DB_PASSWORD` | Contraseña de MySQL | *(tu contraseña local)* |
+   | `DB_PASSWORD` | Contraseña de MySQL | *1095910839* |
    | `PORT` | Puerto del servidor | `8080` |
    | `CORS_ALLOWED_ORIGINS` | Orígenes permitidos para el frontend | `http://localhost:5500` |
    | `JPA_SHOW_SQL` | Muestra SQL en consola (`true`/`false`) | `false` |
