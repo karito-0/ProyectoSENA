@@ -44,6 +44,8 @@ Requisitos: JDK 17, Maven 3.8+ y MySQL 8.0+.
 
    `DB_URL` puede definirse completa para sobrescribir host/puerto/nombre; si no, se construye como `jdbc:mysql://$DB_HOST:$DB_PORT/$DB_NAME`.
 
+   Alternativa local sin variables de entorno: copia `local.properties.example` como `local.properties` en la raíz del proyecto y completa tus credenciales. Ese archivo está en `.gitignore` y nunca debe subirse al repositorio.
+
    Ejemplo en PowerShell:
 
    ```powershell
