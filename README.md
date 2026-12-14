@@ -37,7 +37,7 @@ Requisitos: JDK 17, Maven 3.8+ y MySQL 8.0+.
    | `DB_PORT` | Puerto de MySQL | `3306` |
    | `DB_NAME` | Nombre de la base de datos | `finansmart` |
    | `DB_USER` | Usuario de MySQL | `karoll` |
-   | `DB_PASSWORD` | Contraseña de MySQL | *1095910839* |
+   | `DB_PASSWORD` | Contraseña de MySQL | `tu_password` |
    | `PORT` | Puerto del servidor | `8080` |
    | `CORS_ALLOWED_ORIGINS` | Orígenes permitidos para el frontend | `http://localhost:5500` |
    | `JPA_SHOW_SQL` | Muestra SQL en consola (`true`/`false`) | `false` |
@@ -53,14 +53,14 @@ Requisitos: JDK 17, Maven 3.8+ y MySQL 8.0+.
    $env:DB_PORT="3306"
    $env:DB_NAME="finansmart"
    $env:DB_USER="karoll"
-   $env:DB_PASSWORD="tu_contraseña"
+   $env:DB_PASSWORD="tu_password"
    mvn spring-boot:run
    ```
 
    Ejemplo en bash:
 
    ```bash
-   DB_HOST=127.0.0.1 DB_PORT=3306 DB_NAME=finansmart DB_USER=karoll DB_PASSWORD=tu_contraseña mvn spring-boot:run
+   DB_HOST=127.0.0.1 DB_PORT=3306 DB_NAME=finansmart DB_USER=karoll DB_PASSWORD=tu_password mvn spring-boot:run
    ```
 
 3. La API queda disponible en `http://localhost:8080/api`. El frontend consume esa URL por defecto; para apuntar a otro origen define `window.FINANSMART_API_URL` antes de cargar los módulos.
