@@ -1,1 +1,139 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Crear cuenta | FinanSmart</title><link rel="stylesheet" href="../../styles/tokens.css"><link rel="stylesheet" href="../../styles/base.css"><link rel="stylesheet" href="../../styles/components.css"><link rel="stylesheet" href="auth.css"></head><body class="auth-page"><main class="auth-card"><a href="../../../index.html">← FinanSmart</a><h1>Comienza hoy</h1><p>Crea tu espacio financiero personal.</p><form data-auth-form="register"><label>Nombre<input name="nombre" autocomplete="name" required></label><label>Correo<input name="correo" type="email" autocomplete="email" required></label><label>Contraseña<input name="password" type="password" minlength="8" autocomplete="new-password" required></label><label>Confirma contraseña<input name="confirmacion" type="password" minlength="8" autocomplete="new-password" required></label><p class="auth-error" data-auth-error role="alert"></p><button class="button" type="submit">Crear cuenta</button></form><p>¿Ya tienes cuenta? <a href="login.html">Inicia sesión</a></p></main><script type="module" src="auth.js"></script></body></html>
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0F172A">
+  <meta name="description" content="Crea tu cuenta en FinanSmart y comienza a organizar tus finanzas personales.">
+  <title>Crear cuenta | FinanSmart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles/tokens.css">
+  <link rel="stylesheet" href="../../styles/base.css">
+  <link rel="stylesheet" href="../../styles/components.css">
+  <link rel="stylesheet" href="auth.css">
+</head>
+<body class="auth-page auth-split-page">
+
+  <main class="auth-split">
+
+    <section class="auth-form-panel" aria-label="Registro de cuenta">
+      <a class="auth-back" href="../../../index.html">← Volver a FinanSmart</a>
+
+      <div class="auth-brand">
+        <span class="auth-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </span>
+        <span class="auth-brand-name">Finan<span>Smart</span></span>
+      </div>
+
+      <header class="auth-heading">
+        <h1>Comienza hoy</h1>
+        <p>Crea tu espacio financiero personal.</p>
+      </header>
+
+      <form data-auth-form="register" class="auth-form" novalidate>
+        <label class="auth-field">
+          <span class="auth-label">Nombre completo</span>
+          <input name="nombre" autocomplete="name" placeholder="Tu nombre" required>
+        </label>
+
+        <label class="auth-field">
+          <span class="auth-label">Correo electrónico</span>
+          <input name="correo" type="email" autocomplete="email" placeholder="ejemplo@correo.com" required>
+        </label>
+
+        <label class="auth-field">
+          <span class="auth-label">Contraseña</span>
+          <span class="password-wrap">
+            <input name="password" type="password" minlength="8" autocomplete="new-password" placeholder="Mínimo 8 caracteres" required>
+            <button type="button" class="password-toggle" data-password-toggle aria-label="Mostrar contraseña" aria-pressed="false">
+              <svg class="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg class="icon-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-10-8-10-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 10 8 10 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+            </button>
+          </span>
+        </label>
+
+        <label class="auth-field">
+          <span class="auth-label">Confirma tu contraseña</span>
+          <span class="password-wrap">
+            <input name="confirmacion" type="password" minlength="8" autocomplete="new-password" placeholder="Repite la contraseña" required>
+            <button type="button" class="password-toggle" data-password-toggle aria-label="Mostrar contraseña" aria-pressed="false">
+              <svg class="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg class="icon-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-10-8-10-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 10 8 10 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+            </button>
+          </span>
+        </label>
+
+        <p class="auth-error" data-auth-error role="alert"></p>
+
+        <button class="button auth-submit" type="submit">Crear cuenta</button>
+      </form>
+
+      <p class="auth-switch">¿Ya tienes cuenta? <a href="login.html">Inicia sesión</a></p>
+    </section>
+
+    <aside class="auth-brand-panel">
+      <div class="brand-panel-inner">
+        <p class="brand-kicker">FinanSmart</p>
+        <h2>Tu primer paso hacia el control de tu dinero.</h2>
+        <p class="brand-copy">Registra tus movimientos, define presupuestos y alcanza tus metas de ahorro con una guía clara en cada paso.</p>
+
+        <div class="brand-stats">
+          <div class="brand-stat">
+            <strong>+40%</strong>
+            <span>de usuarios reducen sus gastos impulsivos en el primer mes</span>
+          </div>
+          <div class="brand-stat">
+            <strong>6 meses</strong>
+            <span>de tendencia financiera para tomar mejores decisiones</span>
+          </div>
+        </div>
+
+        <div class="brand-card">
+          <div class="brand-card-row">
+            <span>Meta: Fondo de emergencia</span>
+            <strong>68%</strong>
+          </div>
+          <div class="brand-progress"><span style="width:68%"></span></div>
+          <div class="brand-card-row small">
+            <span>Aporte mensual sugerido</span>
+            <strong>$350.000</strong>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+  </main>
+
+  <button type="button" class="demo-fab" data-demo-toggle aria-expanded="false" aria-controls="demo-creds-panel">🎓 Demo</button>
+
+  <section class="demo-creds" id="demo-creds-panel" aria-label="Credenciales de demostración">
+    <h2 class="demo-creds__title">Credenciales de demostración</h2>
+    <p class="demo-creds__hint">Cuentas de prueba para la sustentación del proyecto.</p>
+    <ul class="demo-creds__list">
+      <li class="demo-cred">
+        <p class="demo-cred__role">👑 Administrador</p>
+        <p class="demo-cred__line"><span aria-hidden="true">📧</span> prueba@finansmart.local</p>
+        <p class="demo-cred__line"><span aria-hidden="true">🔑</span> ESCRAdministrador123</p>
+        <button type="button" class="demo-copy" data-copy-email="prueba@finansmart.local" data-copy-pass="ESCRAdministrador123">Copiar credenciales</button>
+      </li>
+      <li class="demo-cred">
+        <p class="demo-cred__role">👤 Usuario</p>
+        <p class="demo-cred__line"><span aria-hidden="true">📧</span> segundo@finansmart.local</p>
+        <p class="demo-cred__line"><span aria-hidden="true">🔑</span> ESCRSegundaCuenta123</p>
+        <button type="button" class="demo-copy" data-copy-email="segundo@finansmart.local" data-copy-pass="ESCRSegundaCuenta123">Copiar credenciales</button>
+      </li>
+      <li class="demo-cred">
+        <p class="demo-cred__role">👤 Cuenta de pruebas</p>
+        <p class="demo-cred__line"><span aria-hidden="true">📧</span> karollorduz1028@gmail.com</p>
+        <p class="demo-cred__line"><span aria-hidden="true">🔑</span> Karoll28</p>
+        <button type="button" class="demo-copy" data-copy-email="karollorduz1028@gmail.com" data-copy-pass="Karoll28">Copiar credenciales</button>
+      </li>
+    </ul>
+  </section>
+
+  <script type="module" src="auth.js"></script>
+</body>
+</html>
